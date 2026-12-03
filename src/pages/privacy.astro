@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SectionHeader from '../components/common/SectionHeader.astro';
+import PrivacyAppSelector from '../components/common/PrivacyAppSelector.astro';
 
 const effectiveDate = "August 08, 2026";
 const contactEmail = "yorik.labs@gmail.com";
@@ -38,48 +39,7 @@ const sections = [
         gradientText="Privacy Policy for HeyMom"
       />
 
-      <!-- App Policy Selector Banner -->
-      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
-        
-        <!-- HeyMom Card (Active) -->
-        <div class="p-6 rounded-2xl glass-panel border border-yorik-purple/60 bg-gradient-to-br from-yorik-purple/20 via-yorik-surface/90 to-yorik-bg relative overflow-hidden shadow-lg">
-          <div class="flex items-center justify-between mb-3">
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-yorik-purple/30 text-yorik-purple-glow border border-yorik-purple/50">
-              Active: HeyMom
-            </span>
-            <span class="text-[11px] font-mono text-yorik-subtle">{effectiveDate}</span>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-1">HeyMom Privacy Policy</h3>
-          <p class="text-xs text-yorik-muted leading-relaxed mb-3">
-            Pregnancy & health data tracking policy. Includes encrypted health data protocols.
-          </p>
-          <div class="flex items-center gap-2 text-xs font-mono text-yorik-cyan">
-            <span>Viewing Policy ↓</span>
-          </div>
-        </div>
-
-        <!-- DocuZen Card (Link) -->
-        <a 
-          href="/privacy/docuzen"
-          class="p-6 rounded-2xl glass-panel border border-yorik-border/80 bg-yorik-surface/40 hover:border-yorik-cyan/60 hover:bg-yorik-surface/80 transition-all duration-300 group shadow-lg"
-        >
-          <div class="flex items-center justify-between mb-3">
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-yorik-cyan/20 text-yorik-cyan border border-yorik-cyan/40">
-              App Policy: DocuZen
-            </span>
-            <span class="text-[11px] font-mono text-yorik-subtle">Aug 30, 2026</span>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-1 group-hover:text-yorik-cyan transition-colors">DocuZen Privacy Policy</h3>
-          <p class="text-xs text-yorik-muted leading-relaxed mb-3">
-            Offline PDF tools policy. 100% on-device processing, air-gapped, zero cloud uploads.
-          </p>
-          <div class="flex items-center gap-1.5 text-xs font-mono text-yorik-cyan font-bold group-hover:translate-x-1 transition-transform">
-            <span>View DocuZen Policy</span>
-            <span>→</span>
-          </div>
-        </a>
-
-      </div>
+      <PrivacyAppSelector activeApp="heymom" />
 
       <!-- Main Layout: Sidebar & Content -->
       <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10">

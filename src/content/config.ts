@@ -20,7 +20,7 @@ const appsCollection = defineCollection({
       .enum(['Active', 'In Development', 'Planned'])
       .default('Planned'),
     features: z.array(z.string()),
-    platforms: z.array(z.string()).default(['Android']),
+    platforms: z.array(z.string()).default(['iOS', 'Android']),
     featured: z.boolean().default(true),
     privacyUrl: z.string().optional(),
     packageId: z.string().optional(),

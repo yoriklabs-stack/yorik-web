@@ -1,116 +1,126 @@
 ---
 const navLinks = [
-  { name: 'Ecosystem', href: '/#ecosystem' },
-  { name: 'Products', href: '/products' },
-  { name: 'Collections', href: '/collections' },
-  { name: 'Labs', href: '/labs' },
-  { name: 'Technology', href: '/technology' },
-  { name: 'About', href: '/about' },
-  { name: 'Roadmap', href: '/roadmap' },
+  { name: 'Home', href: '/' },
+  { name: 'Apps', href: '/products', match: ['/products', '/categories', '/collections'] },
+  { name: 'Labs', href: '/labs', match: ['/labs'] },
+  { name: 'About', href: '/about', match: ['/about'] },
+  { name: 'Contact', href: '/contact', match: ['/contact'] },
 ];
 
 const currentPath = Astro.url.pathname;
+
+function isLinkActive(link: (typeof navLinks)[number]) {
+  if (link.href === '/') {
+    return currentPath === '/';
+  }
+  return (link.match ?? [link.href]).some(
+    (prefix) => currentPath === prefix || currentPath.startsWith(`${prefix}/`)
+  );
+}
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-yorik-border/50 bg-yorik-bg/85 backdrop-blur-md">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-20">
-      
-      <!-- Logo -->
-      <a href="/" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-yorik-purple rounded-lg p-1">
-        <div class="relative w-10 h-10 rounded-xl overflow-hidden border border-yorik-purple/50 shadow-glow group-hover:scale-105 transition-transform bg-yorik-bg flex items-center justify-center p-1">
-          <img src="/logo.png" alt="Yorik Labs 3D Ribbon Y Logo" class="w-full h-full object-contain" />
-        </div>
-        <div class="flex flex-col">
-          <span class="font-bold text-lg tracking-wider text-white group-hover:text-yorik-purple-glow transition-colors">
-            YORIK<span class="text-yorik-purple font-mono font-light ml-1">LABS</span>
-          </span>
-          <span class="text-[10px] font-mono tracking-widest text-yorik-subtle uppercase">Utility Ecosystem</span>
-        </div>
-      </a>
+<header class="sticky top-0 z-50 border-b border-yorik-border/80 bg-yorik-bg/85 backdrop-blur-xl">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <a href="/" class="flex items-center gap-2.5 rounded-lg py-1 pr-2 transition-opacity hover:opacity-90 shrink-0">
+      <img
+        src="/logo.png"
+        alt="Yorik Labs"
+        width="32"
+        height="32"
+        class="h-8 w-8 rounded-lg object-contain"
+      />
+      <span class="font-display text-base font-bold tracking-tight text-white">
+        Yorik <span class="font-medium text-yorik-subtle">Labs</span>
+      </span>
+    </a>
 
-      <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
-        {navLinks.map(link => {
-          const isActive = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
+    <nav aria-label="Primary" class="flex items-center">
+      <!-- Inline desktop links -->
+      <ul class="hidden md:flex items-center gap-1">
+        {navLinks.map((link) => {
+          const active = isLinkActive(link);
           return (
-            <a
-              href={link.href}
-              class={`px-3.5 py-2 rounded-md text-sm font-medium transition-all ${
-                isActive
-                  ? 'text-white bg-yorik-surface-elevated border border-yorik-purple/30 shadow-sm'
-                  : 'text-yorik-muted hover:text-white hover:bg-yorik-surface/60'
-              }`}
-            >
-              {link.name}
-            </a>
+            <li>
+              <a
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                class={`relative inline-flex items-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                  active
+                    ? 'text-white bg-yorik-surface-elevated'
+                    : 'text-yorik-muted hover:text-white hover:bg-yorik-surface'
+                }`}
+              >
+                {link.name}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    class="absolute inset-x-3 -bottom-[1px] h-[2px] rounded-full bg-yorik-accent"
+                  />
+                )}
+              </a>
+            </li>
           );
         })}
-      </nav>
+      </ul>
 
-      <!-- Mobile Menu Button -->
-      <div class="flex lg:hidden">
-        <button
-          id="mobile-menu-btn"
-          type="button"
-          class="p-2.5 rounded-xl text-yorik-muted hover:text-white hover:bg-yorik-surface-elevated focus:outline-none focus:ring-2 focus:ring-yorik-purple"
-          aria-controls="mobile-menu"
-          aria-expanded="false"
-        >
-          <span class="sr-only">Open main menu</span>
-          <svg id="hamburger-icon" class="w-6 h-6 block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-          <svg id="close-icon" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Mobile Dropdown Menu -->
-  <div id="mobile-menu" class="hidden lg:hidden border-b border-yorik-border bg-yorik-bg/95 backdrop-blur-xl px-4 pt-2 pb-6 space-y-2">
-    {navLinks.map(link => (
-      <a
-        href={link.href}
-        class="block px-4 py-3 rounded-lg text-base font-medium text-yorik-muted hover:text-white hover:bg-yorik-surface-elevated transition-colors"
+      <!-- Mobile popover menu trigger -->
+      <button
+        type="button"
+        popovertarget="mobile-nav-menu"
+        popovertargetaction="toggle"
+        aria-controls="mobile-nav-menu"
+        class="mobile-nav-trigger md:hidden inline-flex items-center gap-2 rounded-lg border border-yorik-border bg-yorik-surface px-3 py-2 text-sm font-medium text-yorik-text transition-colors hover:border-yorik-border-bright"
       >
-        {link.name}
-      </a>
-    ))}
+        <svg class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <ul id="mobile-nav-menu" popover="auto" class="mobile-nav-popover md:hidden space-y-1">
+        {navLinks.map((link) => {
+          const active = isLinkActive(link);
+          return (
+            <li>
+              <a
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                class={`flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+                  active
+                    ? 'bg-yorik-surface-elevated text-white border border-yorik-accent/40'
+                    : 'text-yorik-muted hover:bg-yorik-surface-elevated hover:text-white'
+                }`}
+              >
+                <span>{link.name}</span>
+                {active && (
+                  <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-yorik-accent" />
+                )}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   </div>
 </header>
 
 <script>
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  const hamburger = document.getElementById('hamburger-icon');
-  const close = document.getElementById('close-icon');
+  // Fallback for browsers without native Popover support
+  const trigger = document.querySelector<HTMLButtonElement>('[popovertarget="mobile-nav-menu"]');
+  const menu = document.getElementById('mobile-nav-menu');
 
-  btn?.addEventListener('click', () => {
-    const isOpen = menu?.classList.contains('hidden');
-    if (isOpen) {
-      menu?.classList.remove('hidden');
-      hamburger?.classList.add('hidden');
-      close?.classList.remove('hidden');
-      btn.setAttribute('aria-expanded', 'true');
-    } else {
-      menu?.classList.add('hidden');
-      hamburger?.classList.remove('hidden');
-      close?.classList.add('hidden');
-      btn.setAttribute('aria-expanded', 'false');
-    }
-  });
-
-  // Close menu when clicking mobile link
-  menu?.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      menu.classList.add('hidden');
-      hamburger?.classList.remove('hidden');
-      close?.classList.add('hidden');
-      btn?.setAttribute('aria-expanded', 'false');
+  if (trigger && menu && !('popover' in HTMLElement.prototype)) {
+    menu.setAttribute('hidden', '');
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      const isHidden = menu.hasAttribute('hidden');
+      if (isHidden) {
+        menu.removeAttribute('hidden');
+        menu.classList.add(':popover-open');
+      } else {
+        menu.setAttribute('hidden', '');
+        menu.classList.remove(':popover-open');
+      }
     });
-  });
+  }
 </script>

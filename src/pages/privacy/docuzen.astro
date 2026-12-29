@@ -1,248 +1,137 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import SectionHeader from '../../components/common/SectionHeader.astro';
-import PrivacyAppSelector from '../../components/common/PrivacyAppSelector.astro';
+import PrivacyPolicyLayout from '../../components/common/PrivacyPolicyLayout.astro';
 
-const effectiveDate = "August 30, 2026";
-const contactEmail = "yorik.labs@gmail.com";
-const websiteUrl = "https://yoriklabs.netlify.app";
+const effectiveDate = 'August 30, 2026';
+const contactEmail = 'yorik.labs@gmail.com';
+const websiteUrl = 'https://yoriklabs.netlify.app';
 
 const sections = [
-  { id: "introduction", title: "1. Introduction" },
-  { id: "offline-architecture", title: "2. 100% Offline & On-Device Processing" },
-  { id: "data-not-collected", title: "3. Information We Do NOT Collect" },
-  { id: "device-permissions", title: "4. Device Permissions & File Access" },
-  { id: "third-party", title: "5. Third-Party Services & Cloud Uploads" },
-  { id: "data-security", title: "6. Security & AES-256 Protection" },
-  { id: "childrens-privacy", title: "7. Children's Privacy" },
-  { id: "policy-changes", title: "8. Changes to This Privacy Policy" },
-  { id: "contact-us", title: "9. Contact Us" },
+  { id: 'introduction', title: '1. Introduction' },
+  { id: 'offline-architecture', title: '2. 100% Offline & On-Device Processing' },
+  { id: 'data-not-collected', title: '3. Information We Do NOT Collect' },
+  { id: 'device-permissions', title: '4. Device Permissions & File Access' },
+  { id: 'third-party', title: '5. Third-Party Services & Cloud Uploads' },
+  { id: 'data-security', title: '6. Security & AES-256 Protection' },
+  { id: 'childrens-privacy', title: "7. Children's Privacy" },
+  { id: 'policy-changes', title: '8. Changes to This Privacy Policy' },
+  { id: 'contact-us', title: '9. Contact Us' },
 ];
 ---
 
-<Layout 
-  title="Privacy Policy — DocuZen: Offline PDF Tools" 
+<PrivacyPolicyLayout
+  activeApp="docuzen"
+  title="Privacy Policy — DocuZen | Yorik Labs"
   description="Privacy Policy for DocuZen: Offline PDF Tools by Yorik Labs. 100% on-device processing, zero cloud uploads, and zero data collection."
+  headline="Privacy Policy for DocuZen"
+  copy="DocuZen is an air-gapped, 100% offline PDF utility. Your documents, signatures, bank statements, and personal files never leave your device."
+  effectiveDate={effectiveDate}
+  sections={sections}
+  appPageHref="/products/pdf-utility"
+  canonicalURL="https://yoriklabs.netlify.app/privacy/docuzen"
 >
-  <div class="pt-28 pb-24 relative bg-yorik-bg overflow-hidden">
-    <!-- Ambient glows -->
-    <div class="absolute top-20 left-1/4 w-[500px] h-[500px] bg-yorik-cyan/10 blur-[150px] rounded-full pointer-events-none"></div>
-    <div class="absolute bottom-20 right-1/4 w-[500px] h-[500px] bg-yorik-purple/10 blur-[150px] rounded-full pointer-events-none"></div>
+  <article id="introduction" class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+    <h2 class="font-display text-xl font-bold text-white">1. Introduction</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      Welcome to <strong class="text-white">DocuZen: Offline PDF Tools</strong> ("we," "our," or "us"), developed by <strong class="text-white">Yorik Labs</strong>. We believe your confidential documents — including bank statements, tax forms, business contracts, personal IDs, and invoices — belong strictly on your device.
+    </p>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      This Privacy Policy explains our commitment to zero-cloud data processing and how your privacy is protected when you use DocuZen. By installing and using DocuZen, you accept the practices outlined in this policy.
+    </p>
+  </article>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      
-      <!-- Top Section Header -->
-      <SectionHeader
-        eyebrow="LEGAL & TRANSPARENCY"
-        headline="Privacy Policy for DocuZen"
-        copy="DocuZen is an air-gapped, 100% offline PDF utility. Your documents, signatures, bank statements, and personal files never leave your device."
-        gradientText="Privacy Policy for DocuZen"
-      />
+  <article id="offline-architecture" class="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
+    <h2 class="font-display text-xl font-bold text-white">2. 100% Offline &amp; On-Device Processing</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      DocuZen is built from the ground up as an air-gapped, local utility. Every feature — merging, compressing, splitting, converting, signing, editing, and encrypting PDFs — is processed <strong class="text-white">100% locally on your phone's hardware</strong>.
+    </p>
+    <p class="border-l-2 border-yorik-green pl-4 text-sm leading-relaxed text-yorik-muted">
+      <strong class="block text-yorik-green">Zero Cloud Uploads Commitment</strong>
+      Unlike online PDF converters that upload your sensitive documents to remote servers, DocuZen never transmits your files anywhere. The app functions completely in airplane mode with no internet connection required.
+    </p>
+  </article>
 
-      <PrivacyAppSelector activeApp="docuzen" />
+  <article id="data-not-collected" class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+    <h2 class="font-display text-xl font-bold text-white">3. Information We Do NOT Collect</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      In strict accordance with Google Play's Data Safety guidelines, <strong class="text-white">DocuZen collects 0 bytes of user data</strong>. Specifically:
+    </p>
+    <ul class="list-disc list-inside space-y-2 text-sm leading-relaxed text-yorik-muted pl-1">
+      <li><strong class="text-white">No Account or Login Required:</strong> You do not need to register, provide an email address, or sign in to use DocuZen.</li>
+      <li><strong class="text-white">No File Content Logging:</strong> We do not inspect, upload, store, or analyze the content of your PDF files, images, or exported documents.</li>
+      <li><strong class="text-white">No Digital Signature Tracking:</strong> Electronic signatures and stamps created in the app remain strictly local on your device.</li>
+      <li><strong class="text-white">No Personal Identifiers:</strong> We do not collect names, phone numbers, contact lists, or location data.</li>
+    </ul>
+  </article>
 
-      <!-- Main Layout: Sidebar & Content -->
-      <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
-        
-        <!-- Table of Contents Sticky Sidebar -->
-        <aside class="lg:col-span-4 hidden lg:block">
-          <div class="sticky top-28 glass-panel p-6 rounded-2xl border border-yorik-border/80 bg-yorik-surface/40">
-            <h3 class="font-mono text-xs font-bold text-white uppercase tracking-widest mb-4">Table of Contents</h3>
-            <nav class="space-y-2">
-              {sections.map((sec) => (
-                <a
-                  href={`#${sec.id}`}
-                  class="block text-xs font-mono text-yorik-muted hover:text-yorik-cyan hover:translate-x-1 transition-all py-1 border-l-2 border-transparent hover:border-yorik-cyan pl-2"
-                >
-                  {sec.title}
-                </a>
-              ))}
-            </nav>
-            <div class="mt-6 pt-4 border-t border-yorik-border/60 space-y-2">
-              <a href="/privacy" class="block text-xs font-mono text-yorik-purple-glow hover:underline">
-                ← View Yorik Labs Privacy Hub
-              </a>
-              <p class="text-[11px] text-yorik-subtle font-mono leading-relaxed">
-                Questions? Email <a href={`mailto:${contactEmail}`} class="text-yorik-cyan underline">{contactEmail}</a>
-              </p>
-            </div>
-          </div>
-        </aside>
+  <article id="device-permissions" class="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
+    <h2 class="font-display text-xl font-bold text-white">4. Device Permissions &amp; File Access</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      DocuZen requests device permissions solely to perform the document operations you explicitly request:
+    </p>
+    <ul class="space-y-4 text-sm leading-relaxed text-yorik-muted">
+      <li class="border-l-2 border-yorik-border pl-4">
+        <strong class="block text-white">Storage / File Access (Scoped Storage)</strong>
+        Required to allow you to select PDF files, import documents into the local file manager, and save modified or converted PDFs directly onto your device's internal storage.
+      </li>
+      <li class="border-l-2 border-yorik-border pl-4">
+        <strong class="block text-white">Camera (Optional)</strong>
+        If you use the Image-to-PDF or Document Scan feature, camera access is used exclusively to capture physical document photos and convert them into PDFs locally. Photos are never transmitted off-device.
+      </li>
+    </ul>
+  </article>
 
-        <!-- Document Body -->
-        <main class="lg:col-span-8 space-y-10">
-          
-          <!-- Section 1 -->
-          <article id="introduction" class="glass-panel p-8 rounded-3xl border border-yorik-border/60 bg-yorik-surface/30 space-y-4">
-            <h2 class="text-xl font-bold text-white flex items-center gap-2">
-              <span class="text-yorik-cyan font-mono">01.</span> Introduction
-            </h2>
-            <p class="text-yorik-muted text-base leading-relaxed">
-              Welcome to <strong>DocuZen: Offline PDF Tools</strong> ("we," "our," or "us"), developed by <strong>Yorik Labs</strong>. We believe your confidential documents — including bank statements, tax forms, business contracts, personal IDs, and invoices — belong strictly on your device.
-            </p>
-            <p class="text-yorik-muted text-base leading-relaxed">
-              This Privacy Policy explains our commitment to zero-cloud data processing and how your privacy is protected when you use DocuZen. By installing and using DocuZen, you accept the practices outlined in this policy.
-            </p>
-          </article>
+  <article id="third-party" class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+    <h2 class="font-display text-xl font-bold text-white">5. Third-Party Services &amp; Cloud Uploads</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      DocuZen does not integrate third-party cloud document processors, remote conversion APIs, or data broker analytics for processing your files.
+    </p>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      Standard app store distribution frameworks (such as Google Play Services) may process basic crash statistics or installation diagnostics strictly as mandated by the operating system, without access to your documents or personal files.
+    </p>
+  </article>
 
-          <!-- Section 2 -->
-          <article id="offline-architecture" class="glass-panel p-8 rounded-3xl border border-yorik-cyan/30 bg-yorik-surface/30 space-y-4">
-            <h2 class="text-xl font-bold text-white flex items-center gap-2">
-              <span class="text-yorik-cyan font-mono">02.</span> 100% Offline & On-Device Processing
-            </h2>
-            <p class="text-yorik-muted text-base leading-relaxed">
-              DocuZen is built from the ground up as an air-gapped, local utility. Every feature — merging, compressing, splitting, converting, signing, editing, and encrypting PDFs — is processed <strong>100% locally on your phone's hardware</strong>.
-            </p>
+  <article id="data-security" class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+    <h2 class="font-display text-xl font-bold text-white">6. Security &amp; AES-256 Protection</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      DocuZen includes military-grade <strong class="text-white">AES-256 bit password encryption</strong> tools allowing you to lock confidential PDFs on your device before sharing.
+    </p>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      Because all file encryption and decryption happen locally on your phone, passwords set by you are never stored on external servers or accessible by Yorik Labs. Please ensure you remember any passwords you apply to your documents.
+    </p>
+  </article>
 
-            <div class="p-4 rounded-xl bg-yorik-surface/80 border border-yorik-green/30 space-y-2">
-              <h3 class="font-bold text-yorik-green text-sm flex items-center gap-2">
-                <span>🛡️</span> Zero Cloud Uploads Commitment
-              </h3>
-              <p class="text-xs text-yorik-muted leading-relaxed">
-                Unlike online PDF converters that upload your sensitive documents to remote servers, DocuZen never transmits your files anywhere. The app functions completely in airplane mode with no internet connection required.
-              </p>
-            </div>
-          </article>
+  <article id="childrens-privacy" class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+    <h2 class="font-display text-xl font-bold text-white">7. Children's Privacy</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      DocuZen is a general-purpose productivity utility suitable for all ages (Content Rating: Everyone / 3+). Because DocuZen does not collect any personal data or require account creation, it is fully safe for use by individuals of all ages.
+    </p>
+  </article>
 
-          <!-- Section 3 -->
-          <article id="data-not-collected" class="glass-panel p-8 rounded-3xl border border-yorik-border/60 bg-yorik-surface/30 space-y-4">
-            <h2 class="text-xl font-bold text-white flex items-center gap-2">
-              <span class="text-yorik-cyan font-mono">03.</span> Information We Do NOT Collect
-            </h2>
-            <p class="text-yorik-muted text-base leading-relaxed">
-              In strict accordance with Google Play's Data Safety guidelines, <strong>DocuZen collects 0 bytes of user data</strong>. Specifically:
-            </p>
-            <ul class="space-y-2.5 text-sm text-yorik-muted leading-relaxed pl-2">
-              <li class="flex items-start gap-2">
-                <span class="text-yorik-cyan font-bold">•</span>
-                <span><strong>No Account or Login Required:</strong> You do not need to register, provide an email address, or sign in to use DocuZen.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-yorik-cyan font-bold">•</span>
-                <span><strong>No File Content Logging:</strong> We do not inspect, upload, store, or analyze the content of your PDF files, images, or exported documents.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-yorik-cyan font-bold">•</span>
-                <span><strong>No Digital Signature Tracking:</strong> Electronic signatures and stamps created in the app remain strictly local on your device.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-yorik-cyan font-bold">•</span>
-                <span><strong>No Personal Identifiers:</strong> We do not collect names, phone numbers, contact lists, or location data.</span>
-              </li>
-            </ul>
-          </article>
+  <article id="policy-changes" class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+    <h2 class="font-display text-xl font-bold text-white">8. Changes to This Privacy Policy</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      We may update this Privacy Policy from time to time to reflect feature additions or regulatory requirements. Any updates will be posted on this page with an updated "Effective date."
+    </p>
+  </article>
 
-          <!-- Section 4 -->
-          <article id="device-permissions" class="glass-panel p-8 rounded-3xl border border-yorik-border/60 bg-yorik-surface/30 space-y-4">
-            <h2 class="text-xl font-bold text-white flex items-center gap-2">
-              <span class="text-yorik-cyan font-mono">04.</span> Device Permissions & File Access
-            </h2>
-            <p class="text-yorik-muted text-base leading-relaxed">
-              DocuZen requests device permissions solely to perform the document operations you explicitly request:
-            </p>
-
-            <div class="space-y-3 pt-2">
-              <div class="p-4 rounded-xl bg-yorik-surface/60 border border-yorik-border">
-                <h3 class="font-bold text-white text-sm">Storage / File Access (Scoped Storage)</h3>
-                <p class="text-xs text-yorik-muted leading-relaxed mt-1">
-                  Required to allow you to select PDF files, import documents into the local file manager, and save modified or converted PDFs directly onto your device's internal storage.
-                </p>
-              </div>
-
-              <div class="p-4 rounded-xl bg-yorik-surface/60 border border-yorik-border">
-                <h3 class="font-bold text-white text-sm">Camera (Optional)</h3>
-                <p class="text-xs text-yorik-muted leading-relaxed mt-1">
-                  If you use the Image-to-PDF or Document Scan feature, camera access is used exclusively to capture physical document photos and convert them into PDFs locally. Photos are never transmitted off-device.
-                </p>
-              </div>
-            </div>
-          </article>
-
-          <!-- Section 5 -->
-          <article id="third-party" class="glass-panel p-8 rounded-3xl border border-yorik-border/60 bg-yorik-surface/30 space-y-4">
-            <h2 class="text-xl font-bold text-white flex items-center gap-2">
-              <span class="text-yorik-cyan font-mono">05.</span> Third-Party Services & Cloud Uploads
-            </h2>
-            <p class="text-yorik-muted text-base leading-relaxed">
-              DocuZen does not integrate third-party cloud document processors, remote conversion APIs, or data broker analytics for processing your files.
-            </p>
-            <p class="text-yorik-muted text-base leading-relaxed">
-              Standard app store distribution frameworks (such as Google Play Services) may process basic crash statistics or installation diagnostics strictly as mandated by the operating system, without access to your documents or personal files.
-            </p>
-          </article>
-
-          <!-- Section 6 -->
-          <article id="data-security" class="glass-panel p-8 rounded-3xl border border-yorik-purple/30 bg-yorik-surface/30 space-y-4">
-            <h2 class="text-xl font-bold text-white flex items-center gap-2">
-              <span class="text-yorik-cyan font-mono">06.</span> Security & AES-256 Protection
-            </h2>
-            <p class="text-yorik-muted text-base leading-relaxed">
-              DocuZen includes military-grade <strong>AES-256 bit password encryption</strong> tools allowing you to lock confidential PDFs on your device before sharing.
-            </p>
-            <p class="text-yorik-muted text-base leading-relaxed">
-              Because all file encryption and decryption happen locally on your phone, passwords set by you are never stored on external servers or accessible by Yorik Labs. Please ensure you remember any passwords you apply to your documents.
-            </p>
-          </article>
-
-          <!-- Section 7 -->
-          <article id="childrens-privacy" class="glass-panel p-8 rounded-3xl border border-yorik-border/60 bg-yorik-surface/30 space-y-4">
-            <h2 class="text-xl font-bold text-white flex items-center gap-2">
-              <span class="text-yorik-cyan font-mono">07.</span> Children's Privacy
-            </h2>
-            <p class="text-yorik-muted text-base leading-relaxed">
-              DocuZen is a general-purpose productivity utility suitable for all ages (Content Rating: Everyone / 3+). Because DocuZen does not collect any personal data or require account creation, it is fully safe for use by individuals of all ages.
-            </p>
-          </article>
-
-          <!-- Section 8 -->
-          <article id="policy-changes" class="glass-panel p-8 rounded-3xl border border-yorik-border/60 bg-yorik-surface/30 space-y-4">
-            <h2 class="text-xl font-bold text-white flex items-center gap-2">
-              <span class="text-yorik-cyan font-mono">08.</span> Changes to This Privacy Policy
-            </h2>
-            <p class="text-yorik-muted text-base leading-relaxed">
-              We may update this Privacy Policy from time to time to reflect feature additions or regulatory requirements. Any updates will be posted on this page with an updated "Effective Date."
-            </p>
-          </article>
-
-          <!-- Section 9 -->
-          <article id="contact-us" class="glass-panel p-8 rounded-3xl border border-yorik-cyan/50 bg-gradient-to-br from-yorik-surface-elevated to-yorik-surface space-y-4 shadow-xl">
-            <h2 class="text-xl font-bold text-white flex items-center gap-2">
-              <span class="text-yorik-cyan font-mono">09.</span> Contact Us
-            </h2>
-            <p class="text-yorik-muted text-base leading-relaxed">
-              If you have any questions or feedback regarding DocuZen or our privacy standards, please contact us:
-            </p>
-
-            <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="p-4 rounded-xl bg-yorik-bg/80 border border-yorik-border flex items-center gap-3">
-                <div class="w-10 h-10 rounded-lg bg-yorik-cyan/20 border border-yorik-cyan/40 flex items-center justify-center text-yorik-cyan font-mono font-bold">
-                  ✉️
-                </div>
-                <div>
-                  <div class="text-xs font-mono text-yorik-subtle uppercase">Support Email</div>
-                  <a href={`mailto:${contactEmail}`} class="text-sm font-mono font-bold text-yorik-cyan hover:underline">
-                    {contactEmail}
-                  </a>
-                </div>
-              </div>
-
-              <div class="p-4 rounded-xl bg-yorik-bg/80 border border-yorik-border flex items-center gap-3">
-                <div class="w-10 h-10 rounded-lg bg-yorik-purple/20 border border-yorik-purple/40 flex items-center justify-center text-yorik-purple-glow font-mono font-bold">
-                  🌐
-                </div>
-                <div>
-                  <div class="text-xs font-mono text-yorik-subtle uppercase">Official Website</div>
-                  <a href={websiteUrl} target="_blank" rel="noopener noreferrer" class="text-sm font-mono font-bold text-white hover:text-yorik-cyan hover:underline">
-                    yoriklabs.netlify.app
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-        </main>
+  <article id="contact-us" class="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
+    <h2 class="font-display text-xl font-bold text-white">9. Contact Us</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      If you have any questions or feedback regarding DocuZen or our privacy standards, please contact us:
+    </p>
+    <dl class="flex flex-wrap gap-8 pt-1 text-sm">
+      <div>
+        <dt class="font-mono text-[11px] uppercase tracking-wider text-yorik-subtle">Support Email</dt>
+        <dd class="mt-1">
+          <a href={`mailto:${contactEmail}`} class="font-mono text-yorik-accent hover:text-yorik-accent-hover">{contactEmail}</a>
+        </dd>
       </div>
-
-    </div>
-  </div>
-</Layout>
+      <div>
+        <dt class="font-mono text-[11px] uppercase tracking-wider text-yorik-subtle">Official Website</dt>
+        <dd class="mt-1">
+          <a href={websiteUrl} class="font-mono text-white hover:text-yorik-accent transition-colors">yoriklabs.netlify.app</a>
+        </dd>
+      </div>
+    </dl>
+  </article>
+</PrivacyPolicyLayout>

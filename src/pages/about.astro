@@ -1,14 +1,167 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import SoloStory from '../components/sections/SoloStory.astro';
-import PersonBehind from '../components/sections/PersonBehind.astro';
-import FutureVision from '../components/sections/FutureVision.astro';
+import SectionHeader from '../components/common/SectionHeader.astro';
+import Badge from '../components/ui/Badge.astro';
+
+const processSteps = [
+  { step: '01', title: 'Real problem', desc: 'Spot a specific friction in everyday life worth fixing cleanly.' },
+  { step: '02', title: 'Focused app', desc: 'Build one lightweight tool around that job without extra bloat.' },
+  { step: '03', title: 'Privacy first', desc: 'Keep user data local by default with minimal permissions.' },
+  { step: '04', title: 'Refine & expand', desc: 'Group related tools into collections as the ecosystem grows.' },
+];
+
+const platformStages = [
+  {
+    name: 'Android Apps',
+    status: 'Now',
+    variant: 'green' as const,
+    desc: 'Primary focus today — shipping calm, offline-first mobile utilities on Google Play.',
+  },
+  {
+    name: 'Expanded Catalog',
+    status: 'In Progress',
+    variant: 'accent' as const,
+    desc: 'Building out student, graduate, finance, and family tools alongside active apps.',
+  },
+  {
+    name: 'Curated Collections',
+    status: 'Planned',
+    variant: 'neutral' as const,
+    desc: 'Connecting related utilities into optional suites around shared goals.',
+  },
+  {
+    name: 'Web & Desktop',
+    status: 'Future',
+    variant: 'neutral' as const,
+    desc: 'Expanding beyond Android as individual utilities prove lasting value.',
+  },
+];
 ---
 
-<Layout title="About Yorik Labs — Built By One. Driven By Purpose." description="The story, ambition, and philosophy behind Yorik Labs.">
-  <div class="pt-12 space-y-12">
-    <SoloStory />
-    <PersonBehind />
-    <FutureVision />
-  </div>
+<Layout
+  title="About — Yorik Labs"
+  description="Meet Karthik K, the product manager and solo builder behind Yorik Labs, and explore the ecosystem roadmap."
+>
+  <!-- Founder & Story -->
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+      <SectionHeader
+        eyebrow="About Yorik Labs"
+        headline="Product thinker by profession. Builder by passion."
+        copy="Yorik Labs started as a solo effort with a straightforward belief: everyday software should be focused, calm, and respectful of your privacy."
+        align="left"
+        as="h1"
+      />
+
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7 surface-card rounded-3xl p-8 sm:p-10 space-y-6">
+          <div class="flex items-center justify-between border-b border-yorik-border/60 pb-5">
+            <div>
+              <h2 class="font-display text-2xl font-bold text-white">Karthik K</h2>
+              <p class="text-sm text-yorik-subtle">Product Manager &amp; Solo Developer</p>
+            </div>
+            <Badge text="Solo Builder" variant="accent" />
+          </div>
+
+          <div class="space-y-4 text-base leading-relaxed text-yorik-muted">
+            <p>
+              I enjoy turning practical problems into real software — from understanding what people actually struggle with to shaping the interface, writing the code, and shipping it.
+            </p>
+            <p>
+              Instead of building one oversized app stuffed with features nobody asked for, Yorik Labs focuses on small, dependable tools that solve one problem well.
+            </p>
+          </div>
+
+          <blockquote class="border-l-2 border-yorik-accent pl-5 py-1 text-base font-medium italic text-white">
+            &ldquo;The best way to understand technology is not just to use it, but to build with it.&rdquo;
+          </blockquote>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href="https://www.linkedin.com/in/karthikk153/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Connect on LinkedIn ↗
+            </a>
+            <a href="/contact" class="btn-secondary">
+              Send a Message
+            </a>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5 surface-card rounded-3xl p-8 space-y-6 flex flex-col justify-between">
+          <div class="space-y-5">
+            <p class="eyebrow-label">At a glance</p>
+            <dl class="space-y-4 divide-y divide-yorik-border/60 text-sm">
+              <div class="flex items-center justify-between pt-0">
+                <dt class="text-yorik-subtle">Philosophy</dt>
+                <dd class="font-medium text-white">Focused tools over bloat</dd>
+              </div>
+              <div class="flex items-center justify-between pt-4">
+                <dt class="text-yorik-subtle">Default privacy</dt>
+                <dd class="font-medium text-white">Local-first &amp; no ads</dd>
+              </div>
+              <div class="flex items-center justify-between pt-4">
+                <dt class="text-yorik-subtle">Primary platform</dt>
+                <dd class="font-medium text-white">Android</dd>
+              </div>
+              <div class="flex items-center justify-between pt-4">
+                <dt class="text-yorik-subtle">Contact</dt>
+                <dd>
+                  <a href="mailto:yorik.labs@gmail.com" class="font-mono text-xs text-yorik-accent hover:text-yorik-accent-hover">
+                    yorik.labs@gmail.com
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <p class="text-xs leading-relaxed text-yorik-subtle border-t border-yorik-border/60 pt-4">
+            Software should feel like a quiet, reliable tool built for you — not an ad network disguised as an app.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unified Roadmap (replaces redundant /roadmap page & duplicate homepage sections) -->
+  <section id="roadmap" class="border-t border-yorik-border/60 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-16">
+      <div class="space-y-10">
+        <SectionHeader
+          eyebrow="How we grow"
+          headline="Small steps toward a useful ecosystem."
+          copy="Every app starts with one real need and earns its place before moving on to the next."
+          align="left"
+        />
+
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {processSteps.map((item) => (
+            <div class="border-t border-yorik-border pt-5 space-y-2">
+              <span class="font-mono text-xs text-yorik-accent">{item.step}</span>
+              <h3 class="font-display text-lg font-bold text-white">{item.title}</h3>
+              <p class="text-sm leading-relaxed text-yorik-muted">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="space-y-8">
+        <h2 class="font-display text-2xl font-bold text-white">Platform Horizon</h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {platformStages.map((stage) => (
+            <article class="surface-card flex flex-col justify-between rounded-2xl p-6 space-y-4">
+              <div class="space-y-3">
+                <Badge text={stage.status} variant={stage.variant} />
+                <h3 class="font-display text-lg font-bold text-white">{stage.name}</h3>
+                <p class="text-sm leading-relaxed text-yorik-muted">{stage.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
 </Layout>

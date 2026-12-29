@@ -1,6 +1,7 @@
 ---
-import Layout from '../../layouts/Layout.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import AppCard from '../../components/ui/AppCard.astro';
 
 export async function getStaticPaths() {
   const categories = await getCollection('categories');
@@ -18,71 +19,55 @@ const { category } = Astro.props;
 const { Content } = await category.render();
 
 const allApps = await getCollection('apps');
-const matchingApps = allApps.filter((app) => app.data.category.toLowerCase() === category.slug.toLowerCase());
+const matchingApps = allApps.filter(
+  (app) => app.data.category.toLowerCase() === category.slug.toLowerCase()
+);
 ---
 
-<Layout title={`${category.data.name} — Yorik Labs Category`} description={category.data.description}>
-  <div class="pt-36 pb-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-    
-    <a href="/categories" class="inline-flex items-center gap-2 text-xs font-mono text-yorik-subtle hover:text-white transition-colors">
-      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-      </svg>
-      <span>← Back to All Categories</span>
-    </a>
+<Layout
+  title={`${category.data.name} Apps — Yorik Labs`}
+  description={category.data.description}
+>
+  <article class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 space-y-12">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-xs text-yorik-subtle">
+      <a href="/products" class="hover:text-white transition-colors">Apps</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-yorik-muted">{category.data.name}</span>
+    </nav>
 
-    <div class="p-8 sm:p-12 rounded-3xl glass-panel border border-yorik-purple/40 space-y-6">
-      <span class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-yorik-purple/20 text-yorik-purple-glow border border-yorik-purple/40 inline-block">
-        Category Overview
-      </span>
-
-      <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-        {category.data.name} Utilities
+    <header class="surface-card rounded-3xl p-8 sm:p-10 space-y-4">
+      <p class="eyebrow-label">Category</p>
+      <h1 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+        {category.data.name}
       </h1>
-
-      <p class="text-lg text-yorik-muted leading-relaxed">
+      <p class="max-w-2xl text-base sm:text-lg leading-relaxed text-yorik-muted">
         {category.data.description}
       </p>
+    </header>
 
-      <div class="pt-4 border-t border-yorik-border/60">
-        <span class="text-xs font-mono text-yorik-cyan block mb-2">Planned Category App Concepts:</span>
-        <div class="flex flex-wrap gap-2">
-          {category.data.exampleApps.map((app) => (
-            <span class="px-3 py-1 rounded-lg bg-yorik-bg border border-yorik-border text-xs font-medium text-white">
-              {app}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-
-    <!-- Article Content -->
-    <div class="prose prose-invert max-w-none prose-p:text-yorik-muted prose-headings:text-white p-8 rounded-2xl bg-yorik-surface/40 border border-yorik-border">
+    <section class="surface-card rounded-2xl p-8 text-sm sm:text-base leading-relaxed text-yorik-muted">
       <Content />
-    </div>
+    </section>
 
-    <!-- Related Apps Grid -->
     {matchingApps.length > 0 && (
-      <div class="space-y-6">
-        <h2 class="text-2xl font-bold text-white tracking-tight">Apps Being Built in {category.data.name}</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <section class="space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-2xl font-bold text-white">
+            Apps for {category.data.name}
+          </h2>
+          <a
+            href={`/products?category=${category.slug}`}
+            class="text-xs font-medium text-yorik-accent hover:text-yorik-accent-hover transition-colors"
+          >
+            Filter in catalog →
+          </a>
+        </div>
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
           {matchingApps.map((app) => (
-            <div class="p-6 rounded-2xl glass-panel border border-yorik-border space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="font-bold text-lg text-white">{app.data.name}</h3>
-                <span class="text-[10px] font-mono text-yorik-cyan px-2 py-0.5 rounded bg-yorik-surface border border-yorik-border">
-                  {app.data.status}
-                </span>
-              </div>
-              <p class="text-xs text-yorik-muted">{app.data.tagline}</p>
-              <a href={`/products/${app.slug}`} class="inline-block text-xs font-semibold text-yorik-purple-glow hover:text-white pt-2">
-                Read Concept &rarr;
-              </a>
-            </div>
+            <AppCard app={app} />
           ))}
         </div>
-      </div>
+      </section>
     )}
-
-  </div>
+  </article>
 </Layout>

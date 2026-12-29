@@ -1,10 +1,94 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import TechLab from '../components/sections/TechLab.astro';
+import SectionHeader from '../components/common/SectionHeader.astro';
+import Badge from '../components/ui/Badge.astro';
+
+const labs = await getCollection('labs');
+
+const architecturePillars = [
+  {
+    title: 'Local-First Processing',
+    tag: 'Privacy',
+    desc: 'Core workflows run on-device using native Android APIs, Room databases, and hardware-backed encryption — keeping personal documents and health data off remote servers.',
+  },
+  {
+    title: 'Offline Reliability',
+    tag: 'Performance',
+    desc: 'Apps like DocuZen and Words Finder work reliably in airplane mode with zero network dependencies and sub-second local responses.',
+  },
+  {
+    title: 'Minimal Permissions',
+    tag: 'Security',
+    desc: 'Every app requests only the permissions directly required by the feature you invoke — no background location, contacts, or advertising IDs.',
+  },
+  {
+    title: 'Modular Foundations',
+    tag: 'Engineering',
+    desc: 'Shared design patterns and content-driven architecture let a solo builder ship focused utilities consistently without sacrificing quality.',
+  },
+];
 ---
 
-<Layout title="Yorik Labs — Innovation & Technology Lab" description="Explore emerging technology research areas, small language models, and mobile innovation at Yorik Labs.">
-  <div class="pt-36 pb-24">
-    <TechLab />
-  </div>
+<Layout
+  title="Labs & Engineering — Yorik Labs"
+  description="Explore Yorik Labs active R&D experiments, on-device AI research, and the engineering principles behind our apps."
+>
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+      <SectionHeader
+        eyebrow="Yorik Labs R&D"
+        headline="Where ideas are tested before they ship."
+        copy="Ongoing research into on-device intelligence, document parsing, and privacy-preserving mobile architecture."
+        align="left"
+        as="h1"
+      />
+
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {labs.map((lab) => (
+          <article class="surface-card flex flex-col justify-between rounded-2xl p-6 space-y-6">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <Badge text={lab.data.techTag} variant="accent" />
+              </div>
+              <h2 class="font-display text-xl font-bold text-white">{lab.data.name}</h2>
+              <p class="text-sm leading-relaxed text-yorik-muted">{lab.data.summary}</p>
+            </div>
+            <footer class="border-t border-yorik-border/60 pt-3.5 font-mono text-[11px] text-yorik-subtle">
+              Status: <span class="text-yorik-text">{lab.data.status}</span>
+            </footer>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Merged Engineering Philosophy (replaces redundant /technology page) -->
+  <section id="architecture" class="border-t border-yorik-border/60 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+      <SectionHeader
+        eyebrow="Engineering principles"
+        headline="Built for privacy and speed."
+        copy="The shared technical standards across every app in the Yorik Labs ecosystem."
+        align="left"
+      />
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        {architecturePillars.map((pillar) => (
+          <article class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+            <Badge text={pillar.tag} variant="green" />
+            <h3 class="font-display text-xl font-bold text-white">{pillar.title}</h3>
+            <p class="text-sm leading-relaxed text-yorik-muted">{pillar.desc}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="pt-4">
+        <a href="/products" class="btn-primary">
+          See Apps Built This Way
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </Layout>

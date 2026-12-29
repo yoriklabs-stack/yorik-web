@@ -7,20 +7,29 @@ import '../styles/global.css';
 export interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  canonicalURL?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, image, canonicalURL } = Astro.props;
 ---
 
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
-    <SEO title={title} description={description} />
+    <SEO title={title} description={description} image={image} canonicalURL={canonicalURL} />
   </head>
-  <body class="bg-yorik-bg text-yorik-text min-h-screen flex flex-col font-sans antialiased selection:bg-yorik-purple selection:text-white">
+  <body class="bg-yorik-bg text-yorik-text min-h-screen flex flex-col font-sans antialiased selection:bg-yorik-accent/30 selection:text-white">
+    <a
+      href="#main-content"
+      class="visually-hidden fixed top-3 left-3 z-[60] rounded-lg bg-yorik-accent px-4 py-2 text-sm font-semibold text-yorik-accent-ink shadow-lg"
+    >
+      Skip to main content
+    </a>
+
     <Navbar />
-    
-    <main class="flex-grow">
+
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
       <slot />
     </main>
 

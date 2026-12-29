@@ -1,66 +1,91 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/hero/Hero.astro';
-import BigIdea from '../components/sections/BigIdea.astro';
 import ExploreByNeed from '../components/sections/ExploreByNeed.astro';
-import EcosystemArchitecture from '../components/sections/EcosystemArchitecture';
-import CuratedCollections from '../components/sections/CuratedCollections';
-import MergedStoryGrowth from '../components/sections/MergedStoryGrowth.astro';
-import JourneyPlatform from '../components/sections/JourneyPlatform.astro';
 import FinalCTA from '../components/sections/FinalCTA.astro';
 import SectionHeader from '../components/common/SectionHeader.astro';
+import AppCard from '../components/ui/AppCard.astro';
+
+const allApps = await getCollection('apps');
+const activeApps = allApps.filter((app) => app.data.status === 'Active');
+
+const principles = [
+  {
+    number: '01',
+    title: 'One job, done well',
+    desc: 'Each app focuses on a single everyday need instead of bundling unrelated features behind cluttered menus.',
+  },
+  {
+    number: '02',
+    title: 'Local-first privacy',
+    desc: 'Sensitive files, documents, and puzzle data stay on your device. No mandatory accounts, no ad brokers, no hidden tracking.',
+  },
+  {
+    number: '03',
+    title: 'Built independently',
+    desc: 'Designed, coded, and refined by one product builder — fast to iterate, honest about what is live vs. planned.',
+  },
+];
 ---
 
-<Layout title="Yorik Labs — An ecosystem of apps, built for real life.">
-  
-  <!-- SECTION 1 — HERO -->
+<Layout title="Yorik Labs — Focused Apps for Real Life">
   <Hero />
 
-  <!-- SECTION 2 — DIFFERENT NEEDS. DIFFERENT APPS. -->
-  <BigIdea />
+  <!-- Active Flagship Apps -->
+  <section class="border-b border-yorik-border/60 py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+        <SectionHeader
+          eyebrow="Published apps"
+          headline="Start with what’s live."
+          copy="Three privacy-first Android apps with dedicated policies — built for health, documents, and focused downtime."
+          align="left"
+        />
+        <a href="/products" class="btn-secondary shrink-0">
+          View all {allApps.length} apps
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
 
-  <!-- SECTION 3 — EXPLORE BY NEED -->
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        {activeApps.map((app) => (
+          <AppCard app={app} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore by Need -->
   <ExploreByNeed />
 
-  <!-- SECTION 4 — SMALL APPS. REAL PROBLEMS. -->
-  <section id="ecosystem" class="py-24 relative bg-yorik-bg border-b border-yorik-border/50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <SectionHeader
-        eyebrow="THE ECOSYSTEM"
-        headline="Small apps. Real problems."
-        copy="We build focused apps for specific problems — then bring related apps together into a larger ecosystem."
-        gradientText="Small apps. Real problems."
-      />
+  <!-- Principles -->
+  <section class="border-b border-yorik-border/60 py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+        <SectionHeader
+          eyebrow="Philosophy"
+          headline="Built for clarity, not clutter."
+          copy="The goal isn’t to build one app for everyone. It’s to build the right app for each need."
+          align="left"
+        />
+        <a href="/labs" class="btn-secondary shrink-0">
+          Explore Labs
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
 
-      <div class="mt-16">
-        <EcosystemArchitecture client:visible />
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+        {principles.map((p) => (
+          <div class="border-t border-yorik-border pt-6 space-y-2.5">
+            <span class="font-mono text-xs text-yorik-accent">{p.number}</span>
+            <h3 class="font-display text-lg font-bold text-white">{p.title}</h3>
+            <p class="text-sm leading-relaxed text-yorik-muted">{p.desc}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- SECTION 5 — COLLECTIONS -->
-  <section id="collections" class="py-24 relative bg-yorik-surface/30 border-b border-yorik-border/50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <SectionHeader
-        eyebrow="CURATED COLLECTIONS"
-        headline="Choose what fits your needs."
-        copy="As the ecosystem grows, related apps can come together into collections designed around specific needs and interests."
-        gradientText="fits your needs."
-      />
-
-      <div class="mt-16">
-        <CuratedCollections client:visible />
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 6 — ONE DEVELOPER. ONE BIG IDEA. -->
-  <MergedStoryGrowth />
-
-  <!-- SECTION 7 — START WITH ANDROID. BUILD BEYOND. -->
-  <JourneyPlatform />
-
-  <!-- SECTION 8 — SOMETHING USEFUL IS BEING BUILT. -->
   <FinalCTA />
-
 </Layout>

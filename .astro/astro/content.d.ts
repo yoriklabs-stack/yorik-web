@@ -222,6 +222,13 @@ declare module 'astro:content' {
   collection: "apps";
   data: InferEntrySchema<"apps">
 } & { render(): Render[".mdx"] };
+"words-finder.mdx": {
+	id: "words-finder.mdx";
+  slug: "words-finder";
+  body: string;
+  collection: "apps";
+  data: InferEntrySchema<"apps">
+} & { render(): Render[".mdx"] };
 };
 "bundles": {
 "career-collection.mdx": {
@@ -364,5 +371,5 @@ declare module 'astro:content' {
 
 	type AnyEntryMap = ContentEntryMap & DataEntryMap;
 
-	export type ContentConfig = typeof import("./../../src/content/config.js");
+	export type ContentConfig = typeof import("../../src/content/config.js");
 }

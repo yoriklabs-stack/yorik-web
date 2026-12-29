@@ -1,215 +1,139 @@
-import { useState, useEffect } from 'react';
-import { GraduationCap, Wallet, Heart, Briefcase, FileText, ChevronRight, ShieldCheck } from 'lucide-react';
+import { useState } from 'react';
+import { GraduationCap, Heart, Briefcase, User, Compass, Layers, ArrowRight } from 'lucide-react';
 
-interface CategoryNode {
+interface OrbitItem {
   id: string;
   name: string;
-  apps: string[];
-  icon: any;
-  color: string;
-  glow: string;
-  angle: number;
-  radius: number;
+  count: number;
+  summary: string;
+  icon: typeof GraduationCap;
 }
 
-const categories: CategoryNode[] = [
+interface Props {
+  categoryCounts?: Record<string, number>;
+}
+
+const baseCategories: Omit<OrbitItem, 'count'>[] = [
   {
     id: 'students',
     name: 'Students',
-    apps: ['AI Researcher', 'Homework Helper', 'PDF Utility'],
+    summary: 'AI Researcher, Homework Helper, Study Assistant',
     icon: GraduationCap,
-    color: '#8B5CF6',
-    glow: 'rgba(139, 92, 246, 0.4)',
-    angle: 0,
-    radius: 170,
   },
   {
-    id: 'finance',
-    name: 'Finance',
-    apps: ['Expense Tracker', 'Budget Companion', 'Finance Advisor'],
-    icon: Wallet,
-    color: '#06B6D4',
-    glow: 'rgba(6, 182, 212, 0.4)',
-    angle: 72,
-    radius: 170,
-  },
-  {
-    id: 'family',
+    id: 'families',
     name: 'Families',
-    apps: ['Pregnancy Tracker', 'Baby Journal', 'Family Organizer'],
+    summary: 'HeyMom (Pregnancy Tracker), Baby Journal',
     icon: Heart,
-    color: '#EC4899',
-    glow: 'rgba(236, 72, 153, 0.4)',
-    angle: 144,
-    radius: 170,
   },
   {
     id: 'professionals',
     name: 'Professionals',
-    apps: ['AI Resume Builder', 'Interview Trainer', 'Career Tools'],
-    icon: Briefcase,
-    color: '#3B82F6',
-    glow: 'rgba(59, 130, 246, 0.4)',
-    angle: 216,
-    radius: 170,
+    summary: 'DocuZen (Offline PDF Tools)',
+    icon: Layers,
   },
   {
-    id: 'utilities',
-    name: 'Utilities',
-    apps: ['Document Scanner', 'PDF Tools', 'Personal Planner'],
-    icon: FileText,
-    color: '#10B981',
-    glow: 'rgba(16, 185, 129, 0.4)',
-    angle: 288,
-    radius: 170,
+    id: 'individuals',
+    name: 'Individuals',
+    summary: 'Words Finder, Expense Tracker',
+    icon: User,
+  },
+  {
+    id: 'graduates',
+    name: 'Graduates',
+    summary: 'AI Resume Builder, Interview Trainer',
+    icon: Briefcase,
+  },
+  {
+    id: 'kids',
+    name: 'Kids',
+    summary: 'Learning Guide',
+    icon: Compass,
   },
 ];
 
-export default function OrbitalEcosystem() {
-  const [activeNode, setActiveNode] = useState<CategoryNode | null>(categories[0]);
-  const [rotationAngle, setRotationAngle] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+export default function OrbitalEcosystem({ categoryCounts = {} }: Props) {
+  const items: OrbitItem[] = baseCategories.map((c) => ({
+    ...c,
+    count: categoryCounts[c.id] ?? 0,
+  }));
 
-  useEffect(() => {
-    if (isPaused) return;
-    const interval = setInterval(() => {
-      setRotationAngle((prev) => (prev + 0.3) % 360);
-    }, 30);
-    return () => clearInterval(interval);
-  }, [isPaused]);
+  const [selectedId, setSelectedId] = useState<string>(items[1].id);
+  const selected = items.find((i) => i.id === selectedId) ?? items[0];
+  const SelectedIcon = selected.icon;
 
   return (
-    <div 
-      className="relative w-full max-w-2xl mx-auto h-[480px] sm:h-[540px] flex items-center justify-center select-none"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-    >
-      {/* Background Orbital Rings */}
-      <div className="absolute w-[300px] h-[300px] sm:w-[360px] sm:h-[360px] rounded-full border border-yorik-purple/20 animate-pulse-slow"></div>
-      <div className="absolute w-[380px] h-[380px] sm:w-[440px] sm:h-[440px] rounded-full border border-yorik-cyan/15 border-dashed"></div>
-
-      {/* Ambient Radial Glow */}
-      <div className="absolute w-72 h-72 rounded-full bg-yorik-purple/20 blur-3xl pointer-events-none"></div>
-
-      {/* Central Device Container */}
-      <div className="relative z-20 w-44 sm:w-52 h-72 sm:h-80 rounded-[32px] p-2 bg-gradient-to-b from-yorik-border-bright via-yorik-surface-elevated to-yorik-bg shadow-glow border border-yorik-purple/40 flex flex-col items-center justify-between">
-        
-        {/* Device Speaker Notch */}
-        <div className="w-14 h-3 bg-yorik-bg rounded-full border border-yorik-border/80 flex items-center justify-center mt-1">
-          <div className="w-3 h-1 rounded-full bg-yorik-purple/60"></div>
-        </div>
-
-        {/* Central Screen Content */}
-        <div className="w-full flex-1 my-2 rounded-[22px] bg-yorik-bg/90 backdrop-blur-md p-3 flex flex-col justify-between border border-yorik-border/50 relative overflow-hidden group">
-          
-          {/* Subtle grid pattern inside device */}
-          <div className="absolute inset-0 bg-grid-pattern opacity-20"></div>
-          
-          {/* Device Header */}
-          <div className="relative z-10 flex items-center justify-between">
-            <span className="font-mono text-[9px] text-yorik-purple-glow tracking-widest uppercase">YORIK OS</span>
-            <span className="w-2 h-2 rounded-full bg-yorik-cyan animate-pulse"></span>
+    <div className="surface-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-yorik-border/70 pb-5">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-yorik-border bg-yorik-bg p-1.5">
+            <img
+              src="/logo.png"
+              alt="Yorik Labs emblem"
+              width="32"
+              height="32"
+              className="h-full w-full object-contain"
+            />
           </div>
-
-          {/* Device Center Information */}
-          <div className="relative z-10 text-center my-auto space-y-1.5">
-            <div className="w-14 h-14 mx-auto rounded-2xl overflow-hidden shadow-glow border border-yorik-purple/40">
-              <img src="/app_icon.png" alt="Yorik Labs 3D Ribbon Y App Icon" className="w-full h-full object-cover" />
-            </div>
-            <h4 className="font-bold text-xs text-white">Yorik Labs Core</h4>
-            <p className="text-[10px] text-yorik-muted leading-tight">
-              {activeNode ? activeNode.name : 'One Ecosystem'}
-            </p>
-            <div className="pt-1">
-              <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-mono bg-yorik-purple/15 text-yorik-purple-glow border border-yorik-purple/30">
-                Coming Soon
-              </span>
-            </div>
-          </div>
-
-          {/* Device Footer status */}
-          <div className="relative z-10 pt-2 border-t border-yorik-border/60 flex items-center justify-between text-[9px] font-mono text-yorik-subtle">
-            <span>Starting Android</span>
-            <ShieldCheck className="w-3 h-3 text-yorik-cyan" />
+          <div>
+            <p className="font-display text-base font-bold text-white leading-tight">Yorik Ecosystem</p>
+            <p className="font-mono text-[11px] text-yorik-subtle">6 categories</p>
           </div>
         </div>
-
-        {/* Device Home Indicator */}
-        <div className="w-16 h-1 bg-yorik-muted/40 rounded-full mb-1"></div>
+        <span className="shrink-0 whitespace-nowrap rounded-full border border-yorik-green/25 bg-yorik-green/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-yorik-green">
+          Privacy-first
+        </span>
       </div>
 
-      {/* Orbiting Category Nodes */}
-      {categories.map((cat) => {
-        const currentAngle = (cat.angle + rotationAngle) * (Math.PI / 180);
-        // Scale radius for mobile responsiveness
-        const responsiveRadius = typeof window !== 'undefined' && window.innerWidth < 640 ? 135 : cat.radius;
-        const x = Math.cos(currentAngle) * responsiveRadius;
-        const y = Math.sin(currentAngle) * responsiveRadius;
-
-        const Icon = cat.icon;
-        const isSelected = activeNode?.id === cat.id;
-
-        return (
-          <div
-            key={cat.id}
-            onClick={() => setActiveNode(cat)}
-            style={{
-              transform: `translate(${x}px, ${y}px)`,
-              transition: isPaused ? 'transform 0.2s ease-out' : 'none',
-            }}
-            className={`absolute z-30 cursor-pointer group flex items-center gap-2 p-2.5 sm:p-3 rounded-2xl border transition-all duration-300 ${
-              isSelected
-                ? 'bg-yorik-surface-elevated text-white border-yorik-purple shadow-glow scale-110'
-                : 'glass-panel text-yorik-muted border-yorik-border hover:border-yorik-purple/50 hover:text-white'
-            }`}
-          >
-            <div 
-              className="w-8 h-8 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110"
-              style={{ backgroundColor: `${cat.color}20`, color: cat.color }}
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5" role="group" aria-label="Explore app categories">
+        {items.map((item) => {
+          const Icon = item.icon;
+          const isSelected = item.id === selected.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => setSelectedId(item.id)}
+              className={`flex flex-col items-start gap-2 rounded-xl border p-3.5 text-left transition-colors ${
+                isSelected
+                  ? 'border-yorik-accent/60 bg-yorik-accent/10 text-white'
+                  : 'border-yorik-border bg-yorik-bg/60 text-yorik-muted hover:border-yorik-border-bright hover:text-white'
+              }`}
             >
-              <Icon className="w-4 h-4" />
-            </div>
-            
-            <div className="hidden sm:block text-left pr-1">
-              <span className="block font-bold text-xs text-white leading-none">{cat.name}</span>
-              <span className="text-[10px] font-mono text-yorik-subtle">{cat.apps.length} Concept Tools</span>
-            </div>
-          </div>
-        );
-      })}
-
-      {/* Active Node Detail Card Overlay (Bottom Drawer) */}
-      {activeNode && (
-        <div className="absolute -bottom-10 sm:-bottom-12 left-1/2 -translate-x-1/2 z-40 w-11/12 max-w-md p-3.5 rounded-2xl glass-panel border border-yorik-purple/30 shadow-2xl flex items-center justify-between text-left">
-          <div className="flex items-center gap-3">
-            <div 
-              className="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-white shrink-0"
-              style={{ backgroundColor: `${activeNode.color}25`, border: `1px solid ${activeNode.color}50` }}
-            >
-              <activeNode.icon className="w-4 h-4" style={{ color: activeNode.color }} />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-xs text-white">{activeNode.name} Category</span>
-                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-yorik-surface text-yorik-cyan border border-yorik-border">
-                  Future Ecosystem
+              <div className="flex w-full items-center justify-between">
+                <Icon
+                  className={`h-4 w-4 ${isSelected ? 'text-yorik-accent' : 'text-yorik-subtle'}`}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-[11px] text-yorik-subtle">
+                  {item.count}
                 </span>
               </div>
-              <p className="text-[11px] text-yorik-muted truncate max-w-[210px] sm:max-w-[260px]">
-                {activeNode.apps.join(' • ')}
-              </p>
-            </div>
+              <span className="font-medium text-sm leading-none">{item.name}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex items-center justify-between gap-4 rounded-xl border border-yorik-border/80 bg-yorik-bg/90 p-4">
+        <div className="flex items-start gap-3 min-w-0">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-yorik-accent/30 bg-yorik-accent/10 text-yorik-accent">
+            <SelectedIcon className="h-4 w-4" aria-hidden="true" />
           </div>
-          
-          <a 
-            href={`/categories/${activeNode.id}`}
-            className="p-2 rounded-lg bg-yorik-purple/10 text-yorik-purple-glow hover:bg-yorik-purple hover:text-white transition-colors"
-            title="Explore category"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </a>
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-white">{selected.name}</p>
+            <p className="truncate text-xs text-yorik-muted mt-0.5">{selected.summary}</p>
+          </div>
         </div>
-      )}
+        <a
+          href={`/products?category=${selected.id}`}
+          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-yorik-border bg-yorik-surface-elevated px-3 py-1.5 text-xs font-medium text-white hover:border-yorik-accent/60 hover:text-yorik-accent transition-colors"
+        >
+          <span>View</span>
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+      </div>
     </div>
   );
 }

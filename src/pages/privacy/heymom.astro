@@ -1,5 +1,152 @@
 ---
-import PrivacyPage from '../privacy.astro';
+import PrivacyPolicyLayout from '../../components/common/PrivacyPolicyLayout.astro';
+
+const effectiveDate = 'August 08, 2026';
+const contactEmail = 'yorik.labs@gmail.com';
+const websiteUrl = 'https://yoriklabs.netlify.app';
+
+const sections = [
+  { id: 'introduction', title: '1. Introduction' },
+  { id: 'information-collected', title: '2. Information We Collect' },
+  { id: 'how-we-use', title: '3. How We Use Your Information' },
+  { id: 'how-we-share', title: '4. How We Share Your Information' },
+  { id: 'data-security', title: '5. Data Security' },
+  { id: 'data-retention', title: '6. Data Retention & Deletion' },
+  { id: 'childrens-privacy', title: "7. Children's Privacy" },
+  { id: 'policy-changes', title: '8. Changes to This Privacy Policy' },
+  { id: 'contact-us', title: '9. Contact Us' },
+];
 ---
 
-<PrivacyPage />
+<PrivacyPolicyLayout
+  activeApp="heymom"
+  title="Privacy Policy — HeyMom | Yorik Labs"
+  description="Privacy Policy for HeyMom by Yorik Labs explaining how we collect, use, and safeguard your pregnancy and health data."
+  headline="Privacy Policy for HeyMom"
+  copy="We take your privacy and sensitive health data seriously. This policy outlines how your information is handled, secured, and protected across HeyMom."
+  effectiveDate={effectiveDate}
+  sections={sections}
+  appPageHref="/products/pregnancy-tracker"
+  canonicalURL="https://yoriklabs.netlify.app/privacy/heymom"
+>
+  <article id="introduction" class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+    <h2 class="font-display text-xl font-bold text-white">1. Introduction</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      Welcome to <strong class="text-white">HeyMom</strong> ("we," "our," or "us"), developed by <strong class="text-white">Yorik Labs</strong>. We are deeply committed to protecting your privacy, especially regarding the sensitive personal and health information you share with us during your pregnancy journey.
+    </p>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application. By using HeyMom, you agree to the practices described in this policy.
+    </p>
+  </article>
+
+  <article id="information-collected" class="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
+    <h2 class="font-display text-xl font-bold text-white">2. Information We Collect</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      To provide you with a personalized, reliable pregnancy tracking experience, we may collect the following types of information:
+    </p>
+    <ul class="space-y-4 text-sm leading-relaxed text-yorik-muted">
+      <li class="border-l-2 border-yorik-border pl-4">
+        <strong class="block text-white">A. Personal Information</strong>
+        Name, email address, or account credentials when you register or sign into the app.
+      </li>
+      <li class="border-l-2 border-yorik-accent pl-4">
+        <strong class="block text-white">B. Health and Sensitive Data</strong>
+        Due date, menstrual cycle dates, pregnancy symptoms, weight tracking, medical appointments, ultrasound images, and any other personal health notes you voluntarily input into the app. Health data is encrypted and handled with strict privacy protocols.
+      </li>
+      <li class="border-l-2 border-yorik-border pl-4">
+        <strong class="block text-white">C. Device and Usage Data</strong>
+        Information about your mobile device (e.g., device model, operating system version), IP address, and technical interaction logs (e.g., features used, session timestamps) to improve app performance.
+      </li>
+    </ul>
+  </article>
+
+  <article id="how-we-use" class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+    <h2 class="font-display text-xl font-bold text-white">3. How We Use Your Information</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      We use the information we collect primarily to operate, maintain, and enhance the app. Specifically, we use your data to:
+    </p>
+    <ul class="list-disc list-inside space-y-2 text-sm leading-relaxed text-yorik-muted pl-1">
+      <li>Calculate pregnancy milestones and provide tailored daily/weekly fetal developmental updates.</li>
+      <li>Allow you to log, monitor, and visualize personal health metrics, symptoms, and appointment reminders.</li>
+      <li>Securely back up your data and restore it across devices (if you create an account).</li>
+      <li>Respond promptly to your customer support requests or feedback.</li>
+      <li>Analyze general usage patterns to improve app stability, speed, and usability.</li>
+    </ul>
+  </article>
+
+  <article id="how-we-share" class="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
+    <h2 class="font-display text-xl font-bold text-white">4. How We Share Your Information</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      We take the privacy of your health data extremely seriously. <strong class="text-white">We do NOT sell your personal or health data to third parties, advertisers, or data brokers under any circumstances.</strong>
+    </p>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      We may share your information only in the following limited circumstances:
+    </p>
+    <ul class="space-y-4 text-sm leading-relaxed text-yorik-muted">
+      <li class="border-l-2 border-yorik-border pl-4">
+        <strong class="block text-white">Service Providers</strong>
+        With trusted third-party infrastructure providers who assist us in operating the app (e.g., secure cloud hosting like Google Cloud or AWS, privacy-focused analytics). These providers are contractually obligated to keep your data confidential and use it strictly for the services they perform for us.
+      </li>
+      <li class="border-l-2 border-yorik-border pl-4">
+        <strong class="block text-white">Legal Requirements</strong>
+        If required by law, court order, subpoena, or government regulation, or when necessary to protect the safety, rights, or property of our users, Yorik Labs, or the public.
+      </li>
+    </ul>
+  </article>
+
+  <article id="data-security" class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+    <h2 class="font-display text-xl font-bold text-white">5. Data Security</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      We implement industry-standard administrative, technical, and physical security measures to protect your sensitive health data against unauthorized access, alteration, disclosure, or destruction.
+    </p>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      This includes end-to-end HTTPS encryption of data in transit (TLS/SSL) and secure storage encryption at rest. While we adhere to strict standards, please note that no transmission method over the internet or electronic storage is 100% secure.
+    </p>
+  </article>
+
+  <article id="data-retention" class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+    <h2 class="font-display text-xl font-bold text-white">6. Data Retention and Deletion</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      We retain your personal and health data only for as long as your account remains active or as needed to provide you with the app's services.
+    </p>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      <strong class="text-white">Your Right to Delete:</strong> You can request to delete your account and all associated health records at any time directly through the app settings or by contacting us at{' '}
+      <a href={`mailto:${contactEmail}`} class="font-mono text-yorik-accent hover:text-yorik-accent-hover underline">{contactEmail}</a>. Upon receiving your deletion request, your data will be permanently purged from our active servers.
+    </p>
+  </article>
+
+  <article id="childrens-privacy" class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+    <h2 class="font-display text-xl font-bold text-white">7. Children's Privacy</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      HeyMom is designed for expecting parents and is not intended for use by children under the age of 13 (or the applicable legal age in your jurisdiction). We do not knowingly collect or solicit personal information from children. If we learn that we have collected personal data from a child, we will take prompt steps to delete that information.
+    </p>
+  </article>
+
+  <article id="policy-changes" class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+    <h2 class="font-display text-xl font-bold text-white">8. Changes to This Privacy Policy</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      We may update this Privacy Policy periodically to reflect app updates, security improvements, or regulatory changes. We will notify you of any material changes by posting the updated Privacy Policy within the app and updating the "Effective date" at the top of this page.
+    </p>
+  </article>
+
+  <article id="contact-us" class="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
+    <h2 class="font-display text-xl font-bold text-white">9. Contact Us</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-yorik-muted">
+      If you have any questions, concerns, or requests regarding this Privacy Policy or how we handle your personal and health data, please reach out to us:
+    </p>
+    <dl class="flex flex-wrap gap-8 pt-1 text-sm">
+      <div>
+        <dt class="font-mono text-[11px] uppercase tracking-wider text-yorik-subtle">Support Email</dt>
+        <dd class="mt-1">
+          <a href={`mailto:${contactEmail}`} class="font-mono text-yorik-accent hover:text-yorik-accent-hover">{contactEmail}</a>
+        </dd>
+      </div>
+      <div>
+        <dt class="font-mono text-[11px] uppercase tracking-wider text-yorik-subtle">Official Website</dt>
+        <dd class="mt-1">
+          <a href={websiteUrl} class="font-mono text-white hover:text-yorik-accent transition-colors">yoriklabs.netlify.app</a>
+        </dd>
+      </div>
+    </dl>
+  </article>
+</PrivacyPolicyLayout>

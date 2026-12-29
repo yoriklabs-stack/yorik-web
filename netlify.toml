@@ -3,7 +3,26 @@
   publish = "dist"
 
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-  force = false
+  from = "/ecosystem"
+  to = "/products"
+  status = 301
+
+[[redirects]]
+  from = "/collections"
+  to = "/products#collections"
+  status = 301
+
+[[redirects]]
+  from = "/categories"
+  to = "/products"
+  status = 301
+
+[[redirects]]
+  from = "/technology"
+  to = "/labs#architecture"
+  status = 301
+
+[[redirects]]
+  from = "/roadmap"
+  to = "/about#roadmap"
+  status = 301

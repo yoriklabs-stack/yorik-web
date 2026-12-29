@@ -4,14 +4,26 @@ const appsCollection = defineCollection({
   type: 'content',
   schema: z.object({
     name: z.string(),
+    publicName: z.string().optional(),
     tagline: z.string(),
     description: z.string(),
-    category: z.string(),
+    category: z.enum([
+      'students',
+      'graduates',
+      'families',
+      'kids',
+      'individuals',
+      'professionals',
+    ]),
     icon: z.string().default('Sparkles'),
-    status: z.enum(['Being built', 'Being Built', 'Coming soon', 'Coming Soon', 'In Development', 'In the Lab', 'Currently developing', 'Planned']).default('Coming soon'),
+    status: z
+      .enum(['Active', 'In Development', 'Planned'])
+      .default('Planned'),
     features: z.array(z.string()),
     platforms: z.array(z.string()).default(['Android']),
     featured: z.boolean().default(true),
+    privacyUrl: z.string().optional(),
+    packageId: z.string().optional(),
     badge: z.string().optional(),
   }),
 });
@@ -22,7 +34,7 @@ const categoriesCollection = defineCollection({
     name: z.string(),
     description: z.string(),
     icon: z.string(),
-    accentColor: z.string().default('purple'),
+    accentColor: z.string().default('sky'),
     featured: z.boolean().default(true),
     exampleApps: z.array(z.string()),
   }),
@@ -36,7 +48,7 @@ const bundlesCollection = defineCollection({
     category: z.string(),
     appsIncluded: z.array(z.string()),
     featured: z.boolean().default(true),
-    status: z.string().default('Future Collection Concept'),
+    status: z.string().default('Planned Collection'),
   }),
 });
 

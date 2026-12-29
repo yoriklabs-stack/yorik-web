@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Page Not Found — Yorik Labs"
+  description="The page you were looking for does not exist."
+>
+  <section class="mx-auto flex max-w-2xl flex-col items-start px-4 py-24 sm:px-6 sm:py-32 space-y-6">
+    <p class="eyebrow-label">404</p>
+    <h1 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+      That page isn’t here.
+    </h1>
+    <p class="text-base leading-relaxed text-yorik-muted">
+      The link may be outdated or moved as part of streamlining Yorik Labs. Jump back home or browse all apps in one place.
+    </p>
+    <div class="flex flex-wrap items-center gap-3 pt-2">
+      <a href="/products" class="btn-primary">
+        Browse Apps →
+      </a>
+      <a href="/" class="btn-secondary">
+        Back Home
+      </a>
+    </div>
+  </section>
+</Layout>

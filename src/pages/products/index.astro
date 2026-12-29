@@ -1,71 +1,89 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import SectionHeader from '../../components/common/SectionHeader.astro';
-import { getCollection } from 'astro:content';
+import AppsCatalog, { type AppItem } from '../../components/sections/AppsCatalog';
 
-const apps = await getCollection('apps');
+const [apps, categories, bundles] = await Promise.all([
+  getCollection('apps'),
+  getCollection('categories'),
+  getCollection('bundles'),
+]);
+
+const appItems: AppItem[] = apps.map((app) => ({
+  slug: app.slug,
+  name: app.data.name,
+  publicName: app.data.publicName,
+  tagline: app.data.tagline,
+  category: app.data.category,
+  status: app.data.status,
+  platforms: app.data.platforms,
+  privacyUrl: app.data.privacyUrl,
+  badge: app.data.badge,
+}));
+
+const categoryOptions = categories.map((c) => ({
+  slug: c.slug,
+  name: c.data.name,
+}));
 ---
 
-<Layout title="Product Concepts — Yorik Labs Ecosystem" description="Explore the growing list of focused utility app concepts being built by Yorik Labs.">
-  <div class="pt-36 pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <SectionHeader
-      eyebrow="PRODUCT CONCEPTS"
-      headline="Focused tools. Real solutions."
-      copy="Browse the upcoming utility app concepts currently being developed for the Yorik Labs ecosystem. Each app is designed around a single, specific problem."
-      gradientText="Real solutions."
-    />
+<Layout
+  title="Apps — Yorik Labs"
+  description="Browse every active, in-development, and planned utility app in the Yorik Labs ecosystem, filtered by category and status."
+>
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+      <SectionHeader
+        eyebrow="App Catalog"
+        headline="Every app in one place."
+        copy="Filter by stage of life or development status to see what is active today and what is coming next."
+        align="left"
+        as="h1"
+      />
 
-    <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {apps.map((app) => (
-        <div class="glass-panel glass-panel-hover p-8 rounded-3xl border border-yorik-border flex flex-col justify-between group">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold text-yorik-cyan bg-yorik-cyan/10 border border-yorik-cyan/30">
-                {app.data.status}
-              </span>
-              <span class="text-[10px] font-mono text-yorik-subtle uppercase">
-                {app.data.category}
-              </span>
-            </div>
-
-            <h2 class="font-extrabold text-2xl text-white mb-2 group-hover:text-yorik-purple-glow transition-colors">
-              {app.data.name}
-            </h2>
-            <p class="text-xs text-yorik-muted leading-relaxed mb-6">
-              {app.data.tagline}
-            </p>
-
-            <div class="space-y-2 mb-6">
-              <span class="text-[10px] font-mono text-yorik-subtle uppercase tracking-wider block">Planned Capabilities:</span>
-              <ul class="space-y-1.5 text-xs text-yorik-muted">
-                {app.data.features.slice(0, 3).map((feat) => (
-                  <li class="flex items-center gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-yorik-purple"></span>
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div class="pt-6 border-t border-yorik-border/60 flex items-center justify-between">
-            <span class="text-[11px] font-mono text-yorik-subtle">
-              Starting with {app.data.platforms.join(', ')}
-            </span>
-            <a
-              href={`/products/${app.slug}`}
-              class="inline-flex items-center gap-1 text-sm font-semibold text-yorik-purple-glow hover:text-white transition-colors"
-            >
-              <span>Read Concept</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      ))}
+      <AppsCatalog apps={appItems} categories={categoryOptions} client:load />
     </div>
+  </section>
 
-  </div>
+  <!-- Collections (Single source from bundles content collection — fixed slugs!) -->
+  <section id="collections" class="border-t border-yorik-border/60 py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
+      <SectionHeader
+        eyebrow="Collections"
+        headline="Planned bundles for specific workflows."
+        copy="Related apps grouped together around a shared goal — such as studying, career transitions, or family life."
+        align="left"
+      />
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {bundles.map((bundle) => (
+          <a
+            href={`/collections/${bundle.slug}`}
+            class="surface-card surface-card-interactive flex flex-col justify-between rounded-2xl p-6 group"
+          >
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-yorik-accent">
+                  {bundle.data.category}
+                </span>
+                <span class="font-mono text-[11px] text-yorik-subtle">
+                  {bundle.data.appsIncluded.length} tools
+                </span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white group-hover:text-yorik-accent transition-colors">
+                {bundle.data.name}
+              </h3>
+              <p class="text-sm leading-relaxed text-yorik-muted line-clamp-2">
+                {bundle.data.description}
+              </p>
+            </div>
+            <p class="mt-5 border-t border-yorik-border/60 pt-3.5 text-xs font-medium text-yorik-accent">
+              View bundle →
+            </p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 </Layout>

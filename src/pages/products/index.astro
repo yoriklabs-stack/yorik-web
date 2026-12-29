@@ -18,6 +18,7 @@ const appItems: AppItem[] = apps.map((app) => ({
   category: app.data.category,
   status: app.data.status,
   platforms: app.data.platforms,
+  storeUrl: app.data.storeUrl,
   privacyUrl: app.data.privacyUrl,
   badge: app.data.badge,
   image: app.data.image,
@@ -31,14 +32,14 @@ const categoryOptions = categories.map((c) => ({
 
 <Layout
   title="Apps — Yorik Labs"
-  description="Browse every published, in-development, and planned utility app from Yorik Labs."
+  description="Browse every live, testing, in-development, and planned utility app from Yorik Labs."
 >
   <section class="py-16 sm:py-24">
     <div class="mx-auto max-w-6xl px-5 sm:px-8 space-y-16">
       <SectionHeader
         eyebrow="Directory"
         headline="All apps, from idea to release."
-        copy="Published apps are pictured up top. Everything in progress or planned lives in the quiet index below."
+        copy="Live and testing apps are pictured up top. Everything in progress or planned lives in the quiet index below."
         as="h1"
       />
 

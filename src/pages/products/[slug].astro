@@ -19,11 +19,13 @@ const { app } = Astro.props;
 const { Content } = await app.render();
 
 const statusVariant =
-  app.data.status === 'Active'
+  app.data.status === 'Live'
     ? 'green'
-    : app.data.status === 'In Development'
-      ? 'accent'
-      : 'neutral';
+    : app.data.status === 'Beta Testing' || app.data.status === 'Closed Testing'
+      ? 'amber'
+      : app.data.status === 'In Development'
+        ? 'accent'
+        : 'neutral';
 
 const displayTitle = app.data.publicName ?? app.data.name;
 const subtitle =
@@ -70,9 +72,23 @@ const relatedApps = allApps
         <p class="text-lg leading-relaxed text-slate">{app.data.tagline}</p>
 
         <div class="flex flex-wrap items-center gap-5 pt-1">
-          {app.data.privacyUrl && (
+          {app.data.storeUrl ? (
+            <a
+              href={app.data.storeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-ink"
+            >
+              Get on Google Play <span aria-hidden="true">↗</span>
+            </a>
+          ) : app.data.privacyUrl ? (
             <a href={app.data.privacyUrl} class="btn-ink">
               Read privacy policy
+            </a>
+          ) : null}
+          {app.data.storeUrl && app.data.privacyUrl && (
+            <a href={app.data.privacyUrl} class="editorial-link">
+              Privacy policy
             </a>
           )}
           <a href={`/products?category=${app.data.category}`} class="editorial-link">
@@ -132,6 +148,21 @@ const relatedApps = allApps
             <div class="flex items-baseline justify-between gap-4 py-4">
               <dt class="text-stone shrink-0">Package</dt>
               <dd class="font-mono text-xs text-ink break-all text-right">{app.data.packageId}</dd>
+            </div>
+          )}
+          {app.data.storeUrl && (
+            <div class="flex items-baseline justify-between py-4">
+              <dt class="text-stone">Store</dt>
+              <dd>
+                <a
+                  href={app.data.storeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-cobalt hover:underline underline-offset-4"
+                >
+                  Google Play ↗
+                </a>
+              </dd>
             </div>
           )}
           {app.data.privacyUrl && (

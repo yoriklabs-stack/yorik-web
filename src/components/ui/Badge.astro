@@ -1,7 +1,7 @@
 ---
 export interface Props {
   text: string;
-  variant?: 'accent' | 'green' | 'neutral';
+  variant?: 'accent' | 'green' | 'amber' | 'neutral';
 }
 
 const { text, variant = 'neutral' } = Astro.props;
@@ -9,6 +9,7 @@ const { text, variant = 'neutral' } = Astro.props;
 const styles = {
   accent: 'bg-cobalt-soft text-cobalt-deep',
   green: 'bg-sage-soft text-sage',
+  amber: 'bg-[#FEF6E7] text-[#9A5B13]',
   neutral: 'bg-linen text-slate',
 };
 ---

@@ -6,8 +6,9 @@ export interface AppItem {
   publicName?: string;
   tagline: string;
   category: string;
-  status: 'Active' | 'In Development' | 'Planned';
+  status: 'Live' | 'Beta Testing' | 'Closed Testing' | 'In Development' | 'Planned';
   platforms: string[];
+  storeUrl?: string;
   privacyUrl?: string;
   badge?: string;
   image?: string;
@@ -23,22 +24,44 @@ interface Props {
   categories: CategoryOption[];
 }
 
-const STATUS_FILTERS: Array<'All' | AppItem['status']> = [
+type StatusFilter = 'All' | 'Live' | 'Testing' | 'In Development' | 'Planned';
+
+const STATUS_FILTERS: StatusFilter[] = [
   'All',
-  'Active',
+  'Live',
+  'Testing',
   'In Development',
   'Planned',
 ];
 
 function getStatusBadgeClasses(status: AppItem['status']) {
-  if (status === 'Active') return 'bg-sage-soft text-sage';
+  if (status === 'Live') return 'bg-sage-soft text-sage';
+  if (status === 'Beta Testing' || status === 'Closed Testing') {
+    return 'bg-[#FEF6E7] text-[#9A5B13]';
+  }
   if (status === 'In Development') return 'bg-cobalt-soft text-cobalt-deep';
   return 'bg-linen text-slate';
 }
 
+function matchesStatusFilter(status: AppItem['status'], filter: StatusFilter) {
+  if (filter === 'All') return true;
+  if (filter === 'Testing') {
+    return status === 'Beta Testing' || status === 'Closed Testing';
+  }
+  return status === filter;
+}
+
+const STATUS_ORDER: Record<AppItem['status'], number> = {
+  Live: 0,
+  'Beta Testing': 1,
+  'Closed Testing': 2,
+  'In Development': 3,
+  Planned: 4,
+};
+
 export default function AppsCatalog({ apps, categories }: Props) {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [selectedStatus, setSelectedStatus] = useState<'All' | AppItem['status']>('All');
+  const [selectedStatus, setSelectedStatus] = useState<StatusFilter>('All');
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -47,8 +70,8 @@ export default function AppsCatalog({ apps, categories }: Props) {
       setSelectedCategory(cat);
     }
     const status = params.get('status');
-    if (status && STATUS_FILTERS.includes(status as 'All' | AppItem['status'])) {
-      setSelectedStatus(status as 'All' | AppItem['status']);
+    if (status && STATUS_FILTERS.includes(status as StatusFilter)) {
+      setSelectedStatus(status as StatusFilter);
     }
   }, [categories]);
 
@@ -60,7 +83,7 @@ export default function AppsCatalog({ apps, categories }: Props) {
     window.history.replaceState({}, '', url);
   };
 
-  const handleStatusChange = (status: 'All' | AppItem['status']) => {
+  const handleStatusChange = (status: StatusFilter) => {
     setSelectedStatus(status);
     const url = new URL(window.location.href);
     if (status === 'All') url.searchParams.delete('status');
@@ -71,14 +94,11 @@ export default function AppsCatalog({ apps, categories }: Props) {
   const filteredApps = useMemo(() => {
     return apps
       .filter((app) => selectedCategory === 'all' || app.category === selectedCategory)
-      .filter((app) => selectedStatus === 'All' || app.status === selectedStatus)
-      .sort((a, b) => {
-        const order = { Active: 0, 'In Development': 1, Planned: 2 };
-        return order[a.status] - order[b.status] || a.name.localeCompare(b.name);
-      });
+      .filter((app) => matchesStatusFilter(app.status, selectedStatus))
+      .sort((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status] || a.name.localeCompare(b.name));
   }, [apps, selectedCategory, selectedStatus]);
 
-  const featuredActive = filteredApps.filter((a) => a.image);
+  const featuredApps = filteredApps.filter((a) => a.image);
   const indexRows = filteredApps.filter((a) => !a.image);
 
   const resetAll = () => {
@@ -179,10 +199,10 @@ export default function AppsCatalog({ apps, categories }: Props) {
         </div>
       ) : (
         <div className="space-y-16">
-          {/* Published Artwork Gallery */}
-          {featuredActive.length > 0 && (
+          {/* Live & Testing Artwork Gallery */}
+          {featuredApps.length > 0 && (
             <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
-              {featuredActive.map((app) => {
+              {featuredApps.map((app) => {
                 const displayTitle = app.publicName ?? app.name;
                 const subtitle =
                   app.publicName && app.publicName !== app.name ? app.name : null;
@@ -215,15 +235,33 @@ export default function AppsCatalog({ apps, categories }: Props) {
                       </header>
                       <p className="text-sm leading-relaxed text-slate">{app.tagline}</p>
                     </div>
-                    <footer className="flex items-center justify-between gap-4 border-t border-rule/80 pt-3.5 text-xs">
-                      <a href={`/products/${app.slug}`} className="editorial-link text-xs">
-                        Explore <span aria-hidden="true">→</span>
-                      </a>
-                      {app.privacyUrl && (
-                        <a href={app.privacyUrl} className="text-stone hover:text-ink transition-colors">
-                          Privacy policy
+                    <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-rule/80 pt-3.5 text-xs">
+                      {app.storeUrl ? (
+                        <a
+                          href={app.storeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="editorial-link text-xs"
+                        >
+                          Google Play <span aria-hidden="true">↗</span>
+                        </a>
+                      ) : (
+                        <a href={`/products/${app.slug}`} className="editorial-link text-xs">
+                          Explore <span aria-hidden="true">→</span>
                         </a>
                       )}
+                      <div className="flex items-center gap-3">
+                        {app.storeUrl && (
+                          <a href={`/products/${app.slug}`} className="text-stone hover:text-ink transition-colors">
+                            Details
+                          </a>
+                        )}
+                        {app.privacyUrl && (
+                          <a href={app.privacyUrl} className="text-stone hover:text-ink transition-colors">
+                            Privacy
+                          </a>
+                        )}
+                      </div>
                     </footer>
                   </article>
                 );
@@ -234,7 +272,7 @@ export default function AppsCatalog({ apps, categories }: Props) {
           {/* Hairline-Ruled Index for In Development & Planned Apps */}
           {indexRows.length > 0 && (
             <div className="space-y-4">
-              {featuredActive.length > 0 && (
+              {featuredApps.length > 0 && (
                 <h2 className="kicker pt-4">In the workshop &amp; planned</h2>
               )}
               <ul className="divide-y divide-rule border-t border-b border-rule">

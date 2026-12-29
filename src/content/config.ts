@@ -17,11 +17,12 @@ const appsCollection = defineCollection({
     ]),
     icon: z.string().default('Sparkles'),
     status: z
-      .enum(['Active', 'In Development', 'Planned'])
+      .enum(['Live', 'Beta Testing', 'Closed Testing', 'In Development', 'Planned'])
       .default('Planned'),
     features: z.array(z.string()),
     platforms: z.array(z.string()).default(['iOS', 'Android']),
     featured: z.boolean().default(true),
+    storeUrl: z.string().url().optional(),
     privacyUrl: z.string().optional(),
     packageId: z.string().optional(),
     badge: z.string().optional(),

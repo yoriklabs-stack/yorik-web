@@ -7,7 +7,14 @@ import FinalCTA from '../components/sections/FinalCTA.astro';
 import AppCard from '../components/ui/AppCard.astro';
 
 const allApps = await getCollection('apps');
-const activeApps = allApps.filter((app) => app.data.status === 'Active');
+const statusOrder: Record<string, number> = {
+  Live: 0,
+  'Beta Testing': 1,
+  'Closed Testing': 2,
+};
+const activeApps = allApps
+  .filter((app) => app.data.status in statusOrder)
+  .sort((a, b) => statusOrder[a.data.status] - statusOrder[b.data.status]);
 ---
 
 <Layout
@@ -16,12 +23,12 @@ const activeApps = allApps.filter((app) => app.data.status === 'Active');
 >
   <Hero />
 
-  <!-- Selected Work / Published Apps -->
+  <!-- Featured Live & Testing Apps -->
   <section class="border-t border-rule py-20 sm:py-28">
     <div class="mx-auto max-w-6xl px-5 sm:px-8 space-y-12">
       <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
         <div class="space-y-3 max-w-xl">
-          <p class="kicker">Published Apps</p>
+          <p class="kicker">Live &amp; Testing</p>
           <h2 class="section-title text-ink">Made to do one thing well.</h2>
         </div>
         <a href="/products" class="editorial-link shrink-0">

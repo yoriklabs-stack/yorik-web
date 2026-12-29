@@ -10,6 +10,7 @@ export interface AppItem {
   platforms: string[];
   privacyUrl?: string;
   badge?: string;
+  image?: string;
 }
 
 export interface CategoryOption {
@@ -29,14 +30,10 @@ const STATUS_FILTERS: Array<'All' | AppItem['status']> = [
   'Planned',
 ];
 
-function getStatusClasses(status: AppItem['status']) {
-  if (status === 'Active') {
-    return 'bg-yorik-green/10 text-yorik-green border-yorik-green/25';
-  }
-  if (status === 'In Development') {
-    return 'bg-yorik-accent/10 text-yorik-accent border-yorik-accent/25';
-  }
-  return 'bg-yorik-surface-elevated text-yorik-muted border-yorik-border';
+function getStatusBadgeClasses(status: AppItem['status']) {
+  if (status === 'Active') return 'bg-sage-soft text-sage';
+  if (status === 'In Development') return 'bg-cobalt-soft text-cobalt-deep';
+  return 'bg-linen text-slate';
 }
 
 export default function AppsCatalog({ apps, categories }: Props) {
@@ -58,22 +55,16 @@ export default function AppsCatalog({ apps, categories }: Props) {
   const handleCategoryChange = (slug: string) => {
     setSelectedCategory(slug);
     const url = new URL(window.location.href);
-    if (slug === 'all') {
-      url.searchParams.delete('category');
-    } else {
-      url.searchParams.set('category', slug);
-    }
+    if (slug === 'all') url.searchParams.delete('category');
+    else url.searchParams.set('category', slug);
     window.history.replaceState({}, '', url);
   };
 
   const handleStatusChange = (status: 'All' | AppItem['status']) => {
     setSelectedStatus(status);
     const url = new URL(window.location.href);
-    if (status === 'All') {
-      url.searchParams.delete('status');
-    } else {
-      url.searchParams.set('status', status);
-    }
+    if (status === 'All') url.searchParams.delete('status');
+    else url.searchParams.set('status', status);
     window.history.replaceState({}, '', url);
   };
 
@@ -87,13 +78,20 @@ export default function AppsCatalog({ apps, categories }: Props) {
       });
   }, [apps, selectedCategory, selectedStatus]);
 
+  const featuredActive = filteredApps.filter((a) => a.image);
+  const indexRows = filteredApps.filter((a) => !a.image);
+
+  const resetAll = () => {
+    handleCategoryChange('all');
+    handleStatusChange('All');
+  };
+
   return (
-    <div className="space-y-8">
-      {/* Filter Toolbar */}
-      <div className="flex flex-col gap-5 border-b border-yorik-border/70 pb-6 lg:flex-row lg:items-center lg:justify-between">
-        {/* Category Filters */}
+    <div className="space-y-12">
+      {/* Minimal Underlined Tab Filter Bar */}
+      <div className="flex flex-col gap-5 border-b border-rule pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div
-          className="flex flex-wrap gap-2"
+          className="flex flex-wrap items-center gap-x-6 gap-y-2"
           role="group"
           aria-label="Filter apps by category"
         >
@@ -101,13 +99,13 @@ export default function AppsCatalog({ apps, categories }: Props) {
             type="button"
             aria-pressed={selectedCategory === 'all'}
             onClick={() => handleCategoryChange('all')}
-            className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`relative pb-1 text-sm transition-colors ${
               selectedCategory === 'all'
-                ? 'border-yorik-accent/60 bg-yorik-accent text-yorik-accent-ink'
-                : 'border-yorik-border bg-yorik-surface text-yorik-muted hover:border-yorik-border-bright hover:text-white'
+                ? 'font-medium text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:bg-ink'
+                : 'text-stone hover:text-ink'
             }`}
           >
-            All categories
+            All
           </button>
           {categories.map((cat) => {
             const active = selectedCategory === cat.slug;
@@ -117,10 +115,10 @@ export default function AppsCatalog({ apps, categories }: Props) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleCategoryChange(cat.slug)}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`relative pb-1 text-sm transition-colors ${
                   active
-                    ? 'border-yorik-accent/60 bg-yorik-accent text-yorik-accent-ink'
-                    : 'border-yorik-border bg-yorik-surface text-yorik-muted hover:border-yorik-border-bright hover:text-white'
+                    ? 'font-medium text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:bg-ink'
+                    : 'text-stone hover:text-ink'
                 }`}
               >
                 {cat.name}
@@ -129,7 +127,6 @@ export default function AppsCatalog({ apps, categories }: Props) {
           })}
         </div>
 
-        {/* Status Filters */}
         <div
           className="flex flex-wrap items-center gap-1.5"
           role="group"
@@ -143,10 +140,10 @@ export default function AppsCatalog({ apps, categories }: Props) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleStatusChange(status)}
-                className={`rounded-full border px-3 py-1 font-mono text-[11px] font-medium transition-colors ${
+                className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                   active
-                    ? 'border-yorik-border-bright bg-yorik-surface-elevated text-white'
-                    : 'border-transparent bg-transparent text-yorik-subtle hover:text-white'
+                    ? 'bg-ink text-paper'
+                    : 'text-stone hover:bg-linen hover:text-ink'
                 }`}
               >
                 {status}
@@ -156,117 +153,121 @@ export default function AppsCatalog({ apps, categories }: Props) {
         </div>
       </div>
 
-      {/* Live Result Count */}
-      <div className="flex items-center justify-between text-xs font-mono text-yorik-subtle">
-        <p role="status" aria-live="polite">
+      {/* Live count */}
+      <div className="flex items-center justify-between text-xs text-stone">
+        <p role="status" aria-live="polite" className="tabular-nums">
           Showing {filteredApps.length} of {apps.length} apps
         </p>
         {(selectedCategory !== 'all' || selectedStatus !== 'All') && (
           <button
             type="button"
-            onClick={() => {
-              handleCategoryChange('all');
-              handleStatusChange('All');
-            }}
-            className="text-yorik-accent hover:text-yorik-accent-hover transition-colors"
+            onClick={resetAll}
+            className="text-cobalt hover:underline underline-offset-4"
           >
             Reset filters
           </button>
         )}
       </div>
 
-      {/* Grid */}
-      {filteredApps.length > 0 ? (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filteredApps.map((app) => {
-            const displayTitle = app.publicName ?? app.name;
-            const subtitle =
-              app.publicName && app.publicName !== app.name ? app.name : null;
-            return (
-              <article
-                key={app.slug}
-                className="surface-card surface-card-interactive relative flex h-full flex-col justify-between rounded-2xl p-6 group"
-              >
-                <div className="space-y-4">
-                  <header className="flex items-start justify-between gap-3">
-                    <div className="space-y-1">
-                      <h3 className="font-display text-xl font-bold text-white leading-snug">
-                        <a
-                          href={`/products/${app.slug}`}
-                          className="after:absolute after:inset-0 focus:outline-none group-hover:text-yorik-accent transition-colors"
-                        >
-                          {displayTitle}
-                        </a>
-                      </h3>
-                      {subtitle && (
-                        <p className="font-mono text-[11px] text-yorik-subtle">
-                          {subtitle}
-                        </p>
-                      )}
-                    </div>
-                    <span
-                      className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${getStatusClasses(app.status)}`}
-                    >
-                      {app.status}
-                    </span>
-                  </header>
-
-                  <p className="text-sm leading-relaxed text-yorik-muted">
-                    {app.tagline}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    <span className="rounded-md border border-yorik-border bg-yorik-bg/80 px-2 py-0.5 font-mono text-[11px] capitalize text-yorik-subtle">
-                      {app.category}
-                    </span>
-                    <span className="rounded-md border border-yorik-border bg-yorik-bg/80 px-2 py-0.5 font-mono text-[11px] text-yorik-subtle">
-                      {app.platforms.join(' · ')}
-                    </span>
-                  </div>
-                </div>
-
-                <footer className="mt-6 flex items-center justify-between gap-3 border-t border-yorik-border/60 pt-4 text-xs">
-                  {app.privacyUrl ? (
-                    <a
-                      href={app.privacyUrl}
-                      className="relative z-10 font-mono text-[11px] text-yorik-subtle hover:text-yorik-accent transition-colors"
-                    >
-                      Privacy Policy
-                    </a>
-                  ) : (
-                    <span className="font-mono text-[11px] text-yorik-subtle">
-                      {app.badge ?? 'Utility App'}
-                    </span>
-                  )}
-                  <span
-                    aria-hidden="true"
-                    className="font-medium text-yorik-accent group-hover:translate-x-0.5 transition-transform"
-                  >
-                    Details →
-                  </span>
-                </footer>
-              </article>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="surface-card rounded-2xl p-12 text-center space-y-3">
-          <p className="font-display text-lg font-semibold text-white">
-            No apps match those filters
-          </p>
-          <p className="text-sm text-yorik-muted">
-            Try switching categories or clearing your status filter.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              handleCategoryChange('all');
-              handleStatusChange('All');
-            }}
-            className="btn-secondary mt-2"
-          >
+      {filteredApps.length === 0 ? (
+        <div className="border-t border-b border-rule py-16 text-center space-y-4">
+          <p className="font-serif text-2xl text-ink">No apps match those filters.</p>
+          <p className="text-sm text-slate">Try selecting another category or clearing the status filter.</p>
+          <button type="button" onClick={resetAll} className="btn-outline">
             Show all apps
           </button>
+        </div>
+      ) : (
+        <div className="space-y-16">
+          {/* Published Artwork Gallery */}
+          {featuredActive.length > 0 && (
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+              {featuredActive.map((app) => {
+                const displayTitle = app.publicName ?? app.name;
+                const subtitle =
+                  app.publicName && app.publicName !== app.name ? app.name : null;
+                return (
+                  <article key={app.slug} className="group flex h-full flex-col justify-between space-y-5">
+                    <div className="space-y-4">
+                      <a href={`/products/${app.slug}`} className="block overflow-hidden rounded-2xl bg-linen aspect-[4/3]">
+                        <img
+                          src={app.image}
+                          alt={`${displayTitle} editorial preview`}
+                          width="1152"
+                          height="864"
+                          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        />
+                      </a>
+                      <header className="flex items-start justify-between gap-3 pt-1">
+                        <div>
+                          <h3 className="font-serif text-2xl font-normal text-ink leading-tight">
+                            <a href={`/products/${app.slug}`} className="hover:text-cobalt transition-colors">
+                              {displayTitle}
+                            </a>
+                          </h3>
+                          {subtitle && (
+                            <p className="mt-0.5 text-xs text-stone">{subtitle}</p>
+                          )}
+                        </div>
+                        <span className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${getStatusBadgeClasses(app.status)}`}>
+                          {app.status}
+                        </span>
+                      </header>
+                      <p className="text-sm leading-relaxed text-slate">{app.tagline}</p>
+                    </div>
+                    <footer className="flex items-center justify-between gap-4 border-t border-rule/80 pt-3.5 text-xs">
+                      <a href={`/products/${app.slug}`} className="editorial-link text-xs">
+                        Explore <span aria-hidden="true">→</span>
+                      </a>
+                      {app.privacyUrl && (
+                        <a href={app.privacyUrl} className="text-stone hover:text-ink transition-colors">
+                          Privacy policy
+                        </a>
+                      )}
+                    </footer>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Hairline-Ruled Index for In Development & Planned Apps */}
+          {indexRows.length > 0 && (
+            <div className="space-y-4">
+              {featuredActive.length > 0 && (
+                <h2 className="kicker pt-4">In the workshop &amp; planned</h2>
+              )}
+              <ul className="divide-y divide-rule border-t border-b border-rule">
+                {indexRows.map((app) => {
+                  const displayTitle = app.publicName ?? app.name;
+                  return (
+                    <li key={app.slug}>
+                      <a
+                        href={`/products/${app.slug}`}
+                        className="group flex flex-col gap-3 py-6 px-3 -mx-3 rounded-xl transition-colors hover:bg-linen/60 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+                      >
+                        <div className="sm:w-56 shrink-0">
+                          <h3 className="font-serif text-xl font-normal text-ink group-hover:text-cobalt transition-colors">
+                            {displayTitle}
+                          </h3>
+                          <p className="text-xs capitalize text-stone mt-0.5">{app.category}</p>
+                        </div>
+
+                        <p className="flex-1 text-sm text-slate">{app.tagline}</p>
+
+                        <div className="flex items-center gap-4 shrink-0">
+                          <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${getStatusBadgeClasses(app.status)}`}>
+                            {app.status}
+                          </span>
+                          <span aria-hidden="true" className="text-sm text-stone group-hover:text-cobalt group-hover:translate-x-0.5 transition-all">→</span>
+                        </div>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
         </div>
       )}
     </div>

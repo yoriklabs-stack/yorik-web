@@ -8,85 +8,76 @@ const labs = await getCollection('labs');
 
 const architecturePillars = [
   {
-    title: 'Local-First Processing',
-    tag: 'Privacy',
-    desc: 'Core workflows run on-device using native Android APIs, Room databases, and hardware-backed encryption — keeping personal documents and health data off remote servers.',
+    title: 'Local-first processing',
+    desc: 'Core workflows run directly on device using native Android APIs, Room databases, and hardware-backed encryption — keeping personal documents and health records off remote servers.',
   },
   {
-    title: 'Offline Reliability',
-    tag: 'Performance',
-    desc: 'Apps like DocuZen and Words Finder work reliably in airplane mode with zero network dependencies and sub-second local responses.',
+    title: 'Offline reliability',
+    desc: 'Apps like DocuZen and Words Finder work completely in airplane mode with zero network dependencies and instant local responses.',
   },
   {
-    title: 'Minimal Permissions',
-    tag: 'Security',
-    desc: 'Every app requests only the permissions directly required by the feature you invoke — no background location, contacts, or advertising IDs.',
+    title: 'Minimal permissions',
+    desc: 'Each app requests only the permissions needed for the action you take — no background location, contacts, or advertising IDs.',
   },
   {
-    title: 'Modular Foundations',
-    tag: 'Engineering',
-    desc: 'Shared design patterns and content-driven architecture let a solo builder ship focused utilities consistently without sacrificing quality.',
+    title: 'Quiet craftsmanship',
+    desc: 'Shared patterns and focused scope let one independent builder maintain high polish without sacrificing speed or battery life.',
   },
 ];
 ---
 
 <Layout
   title="Labs & Engineering — Yorik Labs"
-  description="Explore Yorik Labs active R&D experiments, on-device AI research, and the engineering principles behind our apps."
+  description="Research directions and engineering principles behind Yorik Labs mobile apps."
 >
   <section class="py-16 sm:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8 space-y-14">
       <SectionHeader
-        eyebrow="Yorik Labs R&D"
-        headline="Where ideas are tested before they ship."
-        copy="Ongoing research into on-device intelligence, document parsing, and privacy-preserving mobile architecture."
-        align="left"
+        eyebrow="Labs"
+        headline="Experiments before they become products."
+        copy="Ongoing exploration into on-device intelligence, offline document parsing, and privacy-preserving mobile software."
         as="h1"
       />
 
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="divide-y divide-rule border-t border-b border-rule">
         {labs.map((lab) => (
-          <article class="surface-card flex flex-col justify-between rounded-2xl p-6 space-y-6">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <Badge text={lab.data.techTag} variant="accent" />
-              </div>
-              <h2 class="font-display text-xl font-bold text-white">{lab.data.name}</h2>
-              <p class="text-sm leading-relaxed text-yorik-muted">{lab.data.summary}</p>
+          <li class="grid grid-cols-1 gap-4 py-8 sm:grid-cols-12 sm:gap-8 sm:items-baseline">
+            <div class="sm:col-span-4 space-y-1.5">
+              <h2 class="font-serif text-2xl font-normal text-ink">{lab.data.name}</h2>
+              <p class="text-xs text-stone">{lab.data.techTag}</p>
             </div>
-            <footer class="border-t border-yorik-border/60 pt-3.5 font-mono text-[11px] text-yorik-subtle">
-              Status: <span class="text-yorik-text">{lab.data.status}</span>
-            </footer>
-          </article>
+            <p class="sm:col-span-6 text-sm sm:text-base leading-relaxed text-slate">
+              {lab.data.summary}
+            </p>
+            <div class="sm:col-span-2 sm:text-right">
+              <Badge text={lab.data.status} variant="neutral" />
+            </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
-  <!-- Merged Engineering Philosophy (replaces redundant /technology page) -->
-  <section id="architecture" class="border-t border-yorik-border/60 py-16 sm:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+  <section id="architecture" class="bg-linen py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8 space-y-14">
       <SectionHeader
-        eyebrow="Engineering principles"
-        headline="Built for privacy and speed."
-        copy="The shared technical standards across every app in the Yorik Labs ecosystem."
-        align="left"
+        eyebrow="Engineering"
+        headline="How every app is built."
+        copy="Four quiet defaults shared across the entire catalog."
       />
 
-      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-16 md:gap-y-12">
         {architecturePillars.map((pillar) => (
-          <article class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
-            <Badge text={pillar.tag} variant="green" />
-            <h3 class="font-display text-xl font-bold text-white">{pillar.title}</h3>
-            <p class="text-sm leading-relaxed text-yorik-muted">{pillar.desc}</p>
+          <article class="border-t border-rule-strong/60 pt-6 space-y-2.5">
+            <h3 class="font-serif text-2xl font-normal text-ink">{pillar.title}</h3>
+            <p class="text-sm sm:text-base leading-relaxed text-slate max-w-[52ch]">{pillar.desc}</p>
           </article>
         ))}
       </div>
 
-      <div class="pt-4">
-        <a href="/products" class="btn-primary">
-          See Apps Built This Way
-          <span aria-hidden="true">→</span>
+      <div class="pt-2">
+        <a href="/products" class="btn-ink">
+          See the apps
         </a>
       </div>
     </div>

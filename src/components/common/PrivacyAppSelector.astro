@@ -6,58 +6,28 @@ interface Props {
 const { activeApp } = Astro.props;
 
 const policies = [
-  {
-    id: 'heymom' as const,
-    name: 'HeyMom',
-    date: 'Aug 08, 2026',
-    summary: 'Pregnancy & health data tracking with encrypted storage.',
-    href: '/privacy/heymom',
-  },
-  {
-    id: 'docuzen' as const,
-    name: 'DocuZen',
-    date: 'Aug 30, 2026',
-    summary: 'Offline PDF tools processed 100% locally on device.',
-    href: '/privacy/docuzen',
-  },
-  {
-    id: 'words-finder' as const,
-    name: 'Words Finder',
-    date: 'Dec 03, 2026',
-    summary: 'Offline word puzzle game with zero network permissions.',
-    href: '/privacy/words-finder',
-  },
+  { id: 'heymom' as const, name: 'HeyMom', date: 'Aug 08, 2026', href: '/privacy/heymom' },
+  { id: 'docuzen' as const, name: 'DocuZen', date: 'Aug 30, 2026', href: '/privacy/docuzen' },
+  { id: 'words-finder' as const, name: 'Words Finder', date: 'Dec 03, 2026', href: '/privacy/words-finder' },
 ];
 ---
 
-<nav aria-label="App privacy policies" class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+<nav aria-label="App privacy policies" class="flex flex-wrap items-center gap-x-7 gap-y-3 border-b border-rule pb-4">
   {policies.map((policy) => {
     const isActive = activeApp === policy.id;
     return isActive ? (
-      <div
+      <span
         aria-current="page"
-        class="rounded-2xl border border-yorik-accent/50 bg-yorik-accent/10 p-5 space-y-1.5"
+        class="relative pb-1 text-sm font-medium text-ink after:absolute after:inset-x-0 after:-bottom-[17px] after:h-[2px] after:bg-ink"
       >
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-display text-base font-bold text-white">{policy.name}</span>
-          <span class="font-mono text-[11px] text-yorik-accent">Viewing</span>
-        </div>
-        <p class="text-xs leading-relaxed text-yorik-muted">{policy.summary}</p>
-        <p class="pt-1 font-mono text-[11px] text-yorik-subtle">Effective {policy.date}</p>
-      </div>
+        {policy.name}
+      </span>
     ) : (
       <a
         href={policy.href}
-        class="surface-card surface-card-interactive rounded-2xl p-5 space-y-1.5 group"
+        class="pb-1 text-sm text-stone hover:text-ink transition-colors"
       >
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-display text-base font-bold text-white group-hover:text-yorik-accent transition-colors">
-            {policy.name}
-          </span>
-          <span aria-hidden="true" class="text-xs text-yorik-accent group-hover:translate-x-0.5 transition-transform">→</span>
-        </div>
-        <p class="text-xs leading-relaxed text-yorik-muted">{policy.summary}</p>
-        <p class="pt-1 font-mono text-[11px] text-yorik-subtle">Effective {policy.date}</p>
+        {policy.name}
       </a>
     );
   })}

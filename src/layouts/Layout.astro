@@ -19,10 +19,10 @@ const { title, description, image, canonicalURL } = Astro.props;
   <head>
     <SEO title={title} description={description} image={image} canonicalURL={canonicalURL} />
   </head>
-  <body class="bg-yorik-bg text-yorik-text min-h-screen flex flex-col font-sans antialiased selection:bg-yorik-accent/30 selection:text-white">
+  <body class="bg-paper text-ink min-h-screen flex flex-col font-sans antialiased">
     <a
       href="#main-content"
-      class="visually-hidden fixed top-3 left-3 z-[60] rounded-lg bg-yorik-accent px-4 py-2 text-sm font-semibold text-yorik-accent-ink shadow-lg"
+      class="visually-hidden fixed top-3 left-3 z-[60] rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper shadow-md"
     >
       Skip to main content
     </a>

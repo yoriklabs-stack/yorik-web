@@ -2,56 +2,43 @@
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="mt-auto border-t border-yorik-border/80 bg-yorik-bg">
-  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 gap-10 pb-10 border-b border-yorik-border/60 md:grid-cols-12">
-      <!-- Brand -->
+<footer class="mt-auto border-t border-rule bg-paper">
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+    <div class="grid grid-cols-1 gap-12 pb-12 border-b border-rule md:grid-cols-12">
       <div class="md:col-span-5 space-y-4">
-        <a href="/" class="inline-flex items-center gap-2.5 rounded-lg">
-          <img src="/logo.png" alt="Yorik Labs" width="32" height="32" class="h-8 w-8 rounded-lg object-contain" />
-          <span class="font-display text-base font-bold tracking-tight text-white">
-            Yorik <span class="font-medium text-yorik-subtle">Labs</span>
-          </span>
+        <a href="/" class="inline-flex items-center gap-2.5">
+          <img src="/logo.png" alt="Yorik Labs" width="24" height="24" class="h-6 w-6 rounded-[6px] object-contain" />
+          <span class="font-serif text-lg font-medium tracking-tight text-ink">Yorik Labs</span>
         </a>
-        <p class="max-w-sm text-sm leading-relaxed text-yorik-muted">
-          Focused, privacy-first utility apps built around real everyday problems — crafted independently for Android and beyond.
+        <p class="max-w-xs text-sm leading-relaxed text-slate">
+          Independent software studio making calm, private Android apps for everyday life.
         </p>
       </div>
 
-      <!-- Explore -->
-      <div class="md:col-span-2">
-        <h2 class="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-yorik-subtle">
-          Explore
-        </h2>
-        <ul class="space-y-2.5 text-sm text-yorik-muted">
-          <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
-          <li><a href="/products" class="hover:text-white transition-colors">Apps</a></li>
-          <li><a href="/labs" class="hover:text-white transition-colors">Labs</a></li>
-          <li><a href="/about" class="hover:text-white transition-colors">About</a></li>
+      <div class="md:col-span-2 space-y-3">
+        <h2 class="kicker">Studio</h2>
+        <ul class="space-y-2.5 text-sm text-slate">
+          <li><a href="/products" class="hover:text-ink transition-colors">Apps</a></li>
+          <li><a href="/labs" class="hover:text-ink transition-colors">Labs</a></li>
+          <li><a href="/about" class="hover:text-ink transition-colors">About</a></li>
+          <li><a href="/contact" class="hover:text-ink transition-colors">Contact</a></li>
         </ul>
       </div>
 
-      <!-- Legal -->
-      <div class="md:col-span-2">
-        <h2 class="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-yorik-subtle">
-          Privacy
-        </h2>
-        <ul class="space-y-2.5 text-sm text-yorik-muted">
-          <li><a href="/privacy/heymom" class="hover:text-white transition-colors">HeyMom</a></li>
-          <li><a href="/privacy/docuzen" class="hover:text-white transition-colors">DocuZen</a></li>
-          <li><a href="/privacy/words-finder" class="hover:text-white transition-colors">Words Finder</a></li>
+      <div class="md:col-span-2 space-y-3">
+        <h2 class="kicker">Privacy</h2>
+        <ul class="space-y-2.5 text-sm text-slate">
+          <li><a href="/privacy/heymom" class="hover:text-ink transition-colors">HeyMom</a></li>
+          <li><a href="/privacy/docuzen" class="hover:text-ink transition-colors">DocuZen</a></li>
+          <li><a href="/privacy/words-finder" class="hover:text-ink transition-colors">Words Finder</a></li>
         </ul>
       </div>
 
-      <!-- Contact -->
-      <div class="md:col-span-3">
-        <h2 class="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-yorik-subtle">
-          Connect
-        </h2>
-        <ul class="space-y-2.5 text-sm text-yorik-muted">
-          <li><a href="/contact" class="hover:text-white transition-colors">Send a message</a></li>
+      <div class="md:col-span-3 space-y-3">
+        <h2 class="kicker">Elsewhere</h2>
+        <ul class="space-y-2.5 text-sm text-slate">
           <li>
-            <a href="mailto:yorik.labs@gmail.com" class="font-mono text-xs text-yorik-accent hover:text-yorik-accent-hover transition-colors">
+            <a href="mailto:yorik.labs@gmail.com" class="hover:text-cobalt transition-colors">
               yorik.labs@gmail.com
             </a>
           </li>
@@ -60,7 +47,7 @@ const currentYear = new Date().getFullYear();
               href="https://www.linkedin.com/in/karthikk153/"
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-white transition-colors"
+              class="hover:text-ink transition-colors"
             >
               LinkedIn ↗
             </a>
@@ -69,9 +56,9 @@ const currentYear = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="flex flex-col items-start justify-between gap-3 pt-6 text-xs text-yorik-subtle sm:flex-row sm:items-center">
-      <p>© {currentYear} Yorik Labs. All rights reserved.</p>
-      <p>Built by Karthik K</p>
+    <div class="flex flex-col items-start justify-between gap-2 pt-8 text-xs text-stone sm:flex-row sm:items-center">
+      <p>© {currentYear} Yorik Labs</p>
+      <p>Made independently by Karthik K</p>
     </div>
   </div>
 </footer>

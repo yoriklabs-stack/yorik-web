@@ -36,61 +36,59 @@ const appByName = new Map(
   title={`${bundle.data.name} — Yorik Labs`}
   description={bundle.data.description}
 >
-  <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 space-y-10">
-    <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-xs text-yorik-subtle">
-      <a href="/products" class="hover:text-white transition-colors">Apps</a>
+  <article class="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20 space-y-12">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-stone">
+      <a href="/products" class="hover:text-ink transition-colors">Apps</a>
       <span aria-hidden="true">/</span>
-      <a href="/products#collections" class="hover:text-white transition-colors">Collections</a>
+      <a href="/products#collections" class="hover:text-ink transition-colors">Collections</a>
       <span aria-hidden="true">/</span>
-      <span class="text-yorik-muted">{bundle.data.name}</span>
+      <span class="text-ink">{bundle.data.name}</span>
     </nav>
 
-    <header class="surface-card rounded-3xl p-8 sm:p-10 space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+    <header class="space-y-5 max-w-2xl">
+      <div class="flex flex-wrap items-center gap-3">
         <Badge text={bundle.data.category} variant="accent" />
-        <span class="font-mono text-xs text-yorik-subtle">{bundle.data.status}</span>
+        <span class="text-xs text-stone">{bundle.data.status}</span>
       </div>
-
-      <h1 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-        {bundle.data.name}
-      </h1>
-
-      <p class="text-base sm:text-lg leading-relaxed text-yorik-muted">
-        {bundle.data.description}
-      </p>
-
-      <div class="border-t border-yorik-border/60 pt-5 space-y-3">
-        <p class="font-mono text-[11px] uppercase tracking-wider text-yorik-subtle">
-          Included Tools
-        </p>
-        <div class="flex flex-wrap gap-2">
-          {bundle.data.appsIncluded.map((label) => {
-            const matched = appByName.get(label.toLowerCase());
-            return matched ? (
-              <a
-                href={`/products/${matched.slug}`}
-                class="rounded-lg border border-yorik-accent/35 bg-yorik-accent/10 px-3 py-1.5 text-xs font-medium text-white hover:border-yorik-accent transition-colors"
-              >
-                {matched.data.publicName ?? matched.data.name} →
-              </a>
-            ) : (
-              <span class="rounded-lg border border-yorik-border bg-yorik-bg px-3 py-1.5 text-xs text-yorik-muted">
-                {label}
-              </span>
-            );
-          })}
-        </div>
-      </div>
+      <h1 class="page-title text-ink">{bundle.data.name}</h1>
+      <p class="text-lg leading-relaxed text-slate">{bundle.data.description}</p>
     </header>
 
-    <section class="surface-card rounded-2xl p-8 text-sm sm:text-base leading-relaxed text-yorik-muted">
-      <Content />
+    <section class="border-t border-rule pt-10 space-y-6">
+      <h2 class="kicker">Included Tools</h2>
+      <ul class="divide-y divide-rule border-t border-b border-rule">
+        {bundle.data.appsIncluded.map((label) => {
+          const matched = appByName.get(label.toLowerCase());
+          return (
+            <li class="py-4 flex items-center justify-between gap-4">
+              {matched ? (
+                <>
+                  <a
+                    href={`/products/${matched.slug}`}
+                    class="font-serif text-xl text-ink hover:text-cobalt transition-colors"
+                  >
+                    {matched.data.publicName ?? matched.data.name}
+                  </a>
+                  <span class="text-xs text-stone">View app →</span>
+                </>
+              ) : (
+                <>
+                  <span class="font-serif text-xl text-slate">{label}</span>
+                  <span class="text-xs text-stone">Future concept</span>
+                </>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </section>
 
-    <div class="flex justify-start">
-      <a href="/products#collections" class="btn-secondary">
-        ← Back to Apps &amp; Collections
-      </a>
+    <div class="text-base leading-relaxed text-slate max-w-[60ch]">
+      <Content />
     </div>
+
+    <a href="/products#collections" class="editorial-link">
+      ← Back to collections
+    </a>
   </article>
 </Layout>

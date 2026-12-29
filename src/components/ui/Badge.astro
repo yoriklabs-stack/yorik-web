@@ -1,19 +1,18 @@
 ---
 export interface Props {
   text: string;
-  variant?: 'accent' | 'green' | 'amber' | 'neutral';
+  variant?: 'accent' | 'green' | 'neutral';
 }
 
 const { text, variant = 'neutral' } = Astro.props;
 
 const styles = {
-  accent: 'bg-yorik-accent/10 text-yorik-accent border-yorik-accent/25',
-  green: 'bg-yorik-green/10 text-yorik-green border-yorik-green/25',
-  amber: 'bg-yorik-amber/10 text-yorik-amber border-yorik-amber/25',
-  neutral: 'bg-yorik-surface-elevated text-yorik-muted border-yorik-border',
+  accent: 'bg-cobalt-soft text-cobalt-deep',
+  green: 'bg-sage-soft text-sage',
+  neutral: 'bg-linen text-slate',
 };
 ---
 
-<span class={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${styles[variant]}`}>
+<span class={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${styles[variant]}`}>
   {text}
 </span>

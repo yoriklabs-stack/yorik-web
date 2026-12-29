@@ -19,52 +19,48 @@ const displayTitle = app.data.publicName ?? app.data.name;
 const subtitle = app.data.publicName && app.data.publicName !== app.data.name ? app.data.name : null;
 ---
 
-<article class="surface-card surface-card-interactive relative flex h-full flex-col justify-between rounded-2xl p-6 group">
+<article class="group flex h-full flex-col justify-between space-y-5 border-t border-rule pt-6">
   <div class="space-y-4">
-    <header class="flex items-start justify-between gap-3">
-      <div class="space-y-1">
-        <h3 class="font-display text-xl font-bold text-white leading-snug">
-          <a
-            href={`/products/${app.slug}`}
-            class="after:absolute after:inset-0 focus:outline-none group-hover:text-yorik-accent transition-colors"
-          >
+    {app.data.image && (
+      <a href={`/products/${app.slug}`} class="block overflow-hidden rounded-2xl bg-linen aspect-[4/3]">
+        <img
+          src={app.data.image}
+          alt={`${displayTitle} editorial preview`}
+          width="1152"
+          height="864"
+          loading="lazy"
+          class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+        />
+      </a>
+    )}
+
+    <header class="flex items-start justify-between gap-3 pt-1">
+      <div>
+        <h3 class="font-serif text-2xl font-normal text-ink leading-tight">
+          <a href={`/products/${app.slug}`} class="hover:text-cobalt transition-colors">
             {displayTitle}
           </a>
         </h3>
         {subtitle && (
-          <p class="font-mono text-[11px] text-yorik-subtle">{subtitle}</p>
+          <p class="mt-0.5 text-xs text-stone">{subtitle}</p>
         )}
       </div>
       <Badge text={app.data.status} variant={statusVariant} />
     </header>
 
-    <p class="text-sm leading-relaxed text-yorik-muted">{app.data.tagline}</p>
-
-    <div class="flex flex-wrap gap-1.5">
-      <span class="rounded-md border border-yorik-border bg-yorik-bg/80 px-2 py-0.5 font-mono text-[11px] capitalize text-yorik-subtle">
-        {app.data.category}
-      </span>
-      <span class="rounded-md border border-yorik-border bg-yorik-bg/80 px-2 py-0.5 font-mono text-[11px] text-yorik-subtle">
-        {app.data.platforms.join(' · ')}
-      </span>
-    </div>
+    <p class="text-sm leading-relaxed text-slate">{app.data.tagline}</p>
   </div>
 
-  <footer class="mt-6 flex items-center justify-between gap-3 border-t border-yorik-border/60 pt-4 text-xs">
+  <footer class="flex items-center justify-between gap-4 border-t border-rule/70 pt-3.5 text-xs">
+    <a href={`/products/${app.slug}`} class="editorial-link text-xs">
+      Explore <span aria-hidden="true">→</span>
+    </a>
     {app.data.privacyUrl ? (
-      <a
-        href={app.data.privacyUrl}
-        class="relative z-10 font-mono text-[11px] text-yorik-subtle hover:text-yorik-accent transition-colors"
-      >
-        Privacy Policy
+      <a href={app.data.privacyUrl} class="text-stone hover:text-ink transition-colors">
+        Privacy policy
       </a>
     ) : (
-      <span class="font-mono text-[11px] text-yorik-subtle">
-        {app.data.badge ?? 'Utility App'}
-      </span>
+      <span class="capitalize text-stone">{app.data.category}</span>
     )}
-    <span aria-hidden="true" class="font-medium text-yorik-accent group-hover:translate-x-0.5 transition-transform">
-      Details →
-    </span>
   </footer>
 </article>

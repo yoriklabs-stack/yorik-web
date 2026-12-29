@@ -38,113 +38,134 @@ const relatedApps = allApps
 <Layout
   title={`${displayTitle} — Yorik Labs`}
   description={app.data.description}
+  image={app.data.image}
 >
-  <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 space-y-12">
-    <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-xs text-yorik-subtle">
-      <a href="/products" class="hover:text-white transition-colors">Apps</a>
+  <article class="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-20 space-y-16">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-stone">
+      <a href="/products" class="hover:text-ink transition-colors">Apps</a>
       <span aria-hidden="true">/</span>
-      <a
-        href={`/products?category=${app.data.category}`}
-        class="capitalize hover:text-white transition-colors"
-      >
+      <a href={`/products?category=${app.data.category}`} class="capitalize hover:text-ink transition-colors">
         {app.data.category}
       </a>
       <span aria-hidden="true">/</span>
-      <span class="text-yorik-muted">{displayTitle}</span>
+      <span class="text-ink">{displayTitle}</span>
     </nav>
 
-    <!-- Header -->
-    <header class="surface-card rounded-3xl p-8 sm:p-10 space-y-6">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <Badge text={app.data.status} variant={statusVariant} />
-        <a
-          href={`/products?category=${app.data.category}`}
-          class="rounded-full border border-yorik-border bg-yorik-bg px-2.5 py-0.5 font-mono text-[11px] capitalize text-yorik-muted hover:border-yorik-border-bright hover:text-white transition-colors"
-        >
-          {app.data.category}
-        </a>
-        {app.data.badge && (
-          <span class="rounded-full border border-yorik-border px-2.5 py-0.5 font-mono text-[11px] text-yorik-subtle">
-            {app.data.badge}
-          </span>
-        )}
-      </div>
+    <header class={`grid grid-cols-1 gap-10 items-center ${app.data.image ? 'lg:grid-cols-12 lg:gap-14' : ''}`}>
+      <div class={`space-y-6 ${app.data.image ? 'lg:col-span-6' : 'max-w-2xl'}`}>
+        <div class="flex flex-wrap items-center gap-3">
+          <Badge text={app.data.status} variant={statusVariant} />
+          <a href={`/products?category=${app.data.category}`} class="text-xs capitalize text-stone hover:text-ink transition-colors">
+            {app.data.category}
+          </a>
+        </div>
 
-      <div class="space-y-2">
-        <h1 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-          {displayTitle}
-        </h1>
-        {subtitle && (
-          <p class="font-mono text-xs text-yorik-subtle">Category concept: {subtitle}</p>
-        )}
-      </div>
-
-      <p class="text-lg font-medium text-yorik-accent">{app.data.tagline}</p>
-      <p class="text-base leading-relaxed text-yorik-muted">{app.data.description}</p>
-
-      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-yorik-border/60 pt-5 text-xs">
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-yorik-subtle">
-          <span>Platform: <strong class="text-white font-medium">{app.data.platforms.join(', ')}</strong></span>
-          {app.data.packageId && (
-            <span>Package: <code class="text-yorik-muted">{app.data.packageId}</code></span>
+        <div class="space-y-2">
+          <h1 class="page-title text-ink">{displayTitle}</h1>
+          {subtitle && (
+            <p class="text-sm text-stone">{subtitle}</p>
           )}
         </div>
 
-        {app.data.privacyUrl && (
-          <a href={app.data.privacyUrl} class="btn-secondary">
-            Read Privacy Policy →
+        <p class="text-lg leading-relaxed text-slate">{app.data.tagline}</p>
+
+        <div class="flex flex-wrap items-center gap-5 pt-1">
+          {app.data.privacyUrl && (
+            <a href={app.data.privacyUrl} class="btn-ink">
+              Read privacy policy
+            </a>
+          )}
+          <a href={`/products?category=${app.data.category}`} class="editorial-link">
+            More for <span class="capitalize">{app.data.category}</span> →
           </a>
-        )}
+        </div>
       </div>
+
+      {app.data.image && (
+        <div class="lg:col-span-6 overflow-hidden rounded-3xl bg-linen aspect-[4/3]">
+          <img
+            src={app.data.image}
+            alt={`${displayTitle} editorial preview`}
+            width="1152"
+            height="864"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      )}
     </header>
 
-    <!-- Features -->
-    <section class="space-y-4">
-      <h2 class="font-display text-xl font-bold text-white">Key Capabilities</h2>
-      <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {app.data.features.map((feature) => (
-          <li class="surface-card flex items-start gap-3 rounded-xl p-4 text-sm text-yorik-muted">
-            <span aria-hidden="true" class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-yorik-accent" />
-            <span>{feature}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <div class="grid grid-cols-1 gap-12 border-t border-rule pt-12 lg:grid-cols-12">
+      <div class="lg:col-span-7 space-y-8">
+        <div class="space-y-4">
+          <h2 class="font-serif text-2xl text-ink">Overview</h2>
+          <p class="text-base leading-relaxed text-slate max-w-[60ch]">{app.data.description}</p>
+          <div class="text-base leading-relaxed text-slate max-w-[60ch]">
+            <Content />
+          </div>
+        </div>
 
-    <!-- Body Copy -->
-    <section class="surface-card rounded-2xl p-8 text-sm sm:text-base leading-relaxed text-yorik-muted space-y-4">
-      <Content />
-    </section>
+        <div class="space-y-4">
+          <h2 class="font-serif text-2xl text-ink">Highlights</h2>
+          <ul class="divide-y divide-rule border-t border-b border-rule">
+            {app.data.features.map((feature) => (
+              <li class="py-3.5 text-sm text-slate">{feature}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
 
-    <!-- Related -->
+      <aside class="lg:col-span-5 lg:pl-8">
+        <dl class="divide-y divide-rule border-t border-b border-rule text-sm">
+          <div class="flex items-baseline justify-between py-4">
+            <dt class="text-stone">Status</dt>
+            <dd class="font-medium text-ink">{app.data.status}</dd>
+          </div>
+          <div class="flex items-baseline justify-between py-4">
+            <dt class="text-stone">Category</dt>
+            <dd class="capitalize text-ink">{app.data.category}</dd>
+          </div>
+          <div class="flex items-baseline justify-between py-4">
+            <dt class="text-stone">Platform</dt>
+            <dd class="text-ink">{app.data.platforms.join(', ')}</dd>
+          </div>
+          {app.data.packageId && (
+            <div class="flex items-baseline justify-between gap-4 py-4">
+              <dt class="text-stone shrink-0">Package</dt>
+              <dd class="font-mono text-xs text-ink break-all text-right">{app.data.packageId}</dd>
+            </div>
+          )}
+          {app.data.privacyUrl && (
+            <div class="flex items-baseline justify-between py-4">
+              <dt class="text-stone">Legal</dt>
+              <dd>
+                <a href={app.data.privacyUrl} class="text-cobalt hover:underline underline-offset-4">
+                  Privacy policy
+                </a>
+              </dd>
+            </div>
+          )}
+        </dl>
+      </aside>
+    </div>
+
     {relatedApps.length > 0 && (
-      <section class="space-y-4 border-t border-yorik-border/60 pt-10">
-        <div class="flex items-center justify-between">
-          <h2 class="font-display text-xl font-bold text-white capitalize">
-            More in {app.data.category}
-          </h2>
-          <a
-            href={`/products?category=${app.data.category}`}
-            class="text-xs font-medium text-yorik-accent hover:text-yorik-accent-hover transition-colors"
-          >
-            View category →
-          </a>
-        </div>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <section class="border-t border-rule pt-12 space-y-6">
+        <h2 class="font-serif text-2xl text-ink capitalize">More in {app.data.category}</h2>
+        <ul class="divide-y divide-rule border-t border-b border-rule">
           {relatedApps.map((other) => (
-            <a
-              href={`/products/${other.slug}`}
-              class="surface-card surface-card-interactive rounded-xl p-5 space-y-2 group"
-            >
-              <p class="font-display font-bold text-white group-hover:text-yorik-accent transition-colors">
-                {other.data.publicName ?? other.data.name}
-              </p>
-              <p class="text-xs leading-relaxed text-yorik-muted line-clamp-2">
-                {other.data.tagline}
-              </p>
-            </a>
+            <li>
+              <a
+                href={`/products/${other.slug}`}
+                class="group flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+              >
+                <span class="font-serif text-xl text-ink group-hover:text-cobalt transition-colors">
+                  {other.data.publicName ?? other.data.name}
+                </span>
+                <span class="text-sm text-slate">{other.data.tagline}</span>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     )}
   </article>

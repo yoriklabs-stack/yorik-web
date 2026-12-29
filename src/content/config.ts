@@ -25,6 +25,7 @@ const appsCollection = defineCollection({
     privacyUrl: z.string().optional(),
     packageId: z.string().optional(),
     badge: z.string().optional(),
+    image: z.string().optional(),
   }),
 });
 

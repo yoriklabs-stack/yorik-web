@@ -1,25 +1,22 @@
 ---
 export interface Props {
-  eyebrow: string;
+  eyebrow?: string;
   headline: string;
   copy?: string;
   align?: 'left' | 'center';
   as?: 'h1' | 'h2';
 }
 
-const { eyebrow, headline, copy, align = 'center', as = 'h2' } = Astro.props;
+const { eyebrow, headline, copy, align = 'left', as = 'h2' } = Astro.props;
 const HeadingTag = as;
-const headingClasses =
-  as === 'h1'
-    ? 'text-3xl sm:text-5xl font-bold text-white tracking-tight leading-[1.12]'
-    : 'text-2xl sm:text-4xl font-bold text-white tracking-tight leading-[1.15]';
+const headingClass = as === 'h1' ? 'page-title text-ink' : 'section-title text-ink';
 ---
 
-<div class={`space-y-3 max-w-2xl ${align === 'center' ? 'mx-auto text-center' : 'text-left'}`}>
-  <p class="eyebrow-label">{eyebrow}</p>
-  <HeadingTag class={headingClasses}>{headline}</HeadingTag>
+<div class={`space-y-4 max-w-2xl ${align === 'center' ? 'mx-auto text-center' : 'text-left'}`}>
+  {eyebrow && <p class="kicker">{eyebrow}</p>}
+  <HeadingTag class={headingClass}>{headline}</HeadingTag>
   {copy && (
-    <p class={`text-base text-yorik-muted leading-relaxed ${align === 'center' ? 'mx-auto' : ''}`}>
+    <p class={`text-base sm:text-lg leading-relaxed text-slate max-w-[54ch] ${align === 'center' ? 'mx-auto' : ''}`}>
       {copy}
     </p>
   )}

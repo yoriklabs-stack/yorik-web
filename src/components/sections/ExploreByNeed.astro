@@ -1,57 +1,60 @@
 ---
 import { getCollection } from 'astro:content';
-import SectionHeader from '../common/SectionHeader.astro';
 
 const categories = await getCollection('categories');
 const apps = await getCollection('apps');
 
-const countsByCategory = apps.reduce<Record<string, number>>((acc, app) => {
-  acc[app.data.category] = (acc[app.data.category] ?? 0) + 1;
-  return acc;
-}, {});
+const appsByCategory = categories.map((cat) => {
+  const matched = apps.filter((app) => app.data.category === cat.slug);
+  const names = matched.map((a) => a.data.publicName ?? a.data.name);
+  return {
+    slug: cat.slug,
+    name: cat.data.name,
+    description: cat.data.description,
+    count: matched.length,
+    appList: names.join(', '),
+  };
+});
 ---
 
-<section id="categories" class="border-b border-yorik-border/60 py-20 sm:py-24">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
-    <SectionHeader
-      eyebrow="Explore by need"
-      headline="Organized around everyday life."
-      copy="Jump straight to the tools built for your stage of life — no digging through bloated all-in-one apps."
-      align="left"
-    />
+<section id="categories" class="py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4 space-y-4">
+        <p class="kicker">Index</p>
+        <h2 class="section-title text-ink">Browse by life stage.</h2>
+        <p class="text-sm sm:text-base leading-relaxed text-slate max-w-[34ch]">
+          Every tool lives in one calm category — click any row to filter the full catalog.
+        </p>
+      </div>
 
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {categories.map((cat) => {
-        const count = countsByCategory[cat.slug] ?? 0;
-        return (
-          <a
-            href={`/products?category=${cat.slug}`}
-            class="surface-card surface-card-interactive flex flex-col justify-between rounded-2xl p-6 group"
-          >
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="font-display text-lg font-bold text-white group-hover:text-yorik-accent transition-colors">
-                  {cat.data.name}
-                </h3>
-                <span class="font-mono text-[11px] text-yorik-subtle">
-                  {count} {count === 1 ? 'app' : 'apps'}
-                </span>
-              </div>
-              <p class="text-sm leading-relaxed text-yorik-muted line-clamp-2">
-                {cat.data.description}
-              </p>
-            </div>
-            <div class="mt-5 flex items-center justify-between border-t border-yorik-border/60 pt-3.5 text-xs">
-              <span class="truncate text-yorik-subtle">
-                {cat.data.exampleApps.slice(0, 2).join(', ')}
-              </span>
-              <span aria-hidden="true" class="shrink-0 ml-2 font-medium text-yorik-accent group-hover:translate-x-0.5 transition-transform">
-                →
-              </span>
-            </div>
-          </a>
-        );
-      })}
+      <div class="lg:col-span-8">
+        <ul class="divide-y divide-rule border-t border-b border-rule">
+          {appsByCategory.map((item) => (
+            <li>
+              <a
+                href={`/products?category=${item.slug}`}
+                class="group flex flex-col gap-2 py-6 transition-colors hover:bg-linen/60 px-3 -mx-3 rounded-xl sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+              >
+                <div class="space-y-1 sm:min-w-[180px]">
+                  <h3 class="font-serif text-2xl font-normal text-ink group-hover:text-cobalt transition-colors">
+                    {item.name}
+                  </h3>
+                </div>
+
+                <p class="flex-1 text-sm text-slate sm:text-left">
+                  {item.appList || item.description}
+                </p>
+
+                <div class="flex items-center gap-3 shrink-0 text-xs text-stone tabular-nums">
+                  <span>{item.count} {item.count === 1 ? 'app' : 'apps'}</span>
+                  <span aria-hidden="true" class="text-ink group-hover:text-cobalt group-hover:translate-x-0.5 transition-all">→</span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </div>
 </section>

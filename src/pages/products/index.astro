@@ -20,6 +20,7 @@ const appItems: AppItem[] = apps.map((app) => ({
   platforms: app.data.platforms,
   privacyUrl: app.data.privacyUrl,
   badge: app.data.badge,
+  image: app.data.image,
 }));
 
 const categoryOptions = categories.map((c) => ({
@@ -30,15 +31,14 @@ const categoryOptions = categories.map((c) => ({
 
 <Layout
   title="Apps — Yorik Labs"
-  description="Browse every active, in-development, and planned utility app in the Yorik Labs ecosystem, filtered by category and status."
+  description="Browse every published, in-development, and planned utility app from Yorik Labs."
 >
   <section class="py-16 sm:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8 space-y-16">
       <SectionHeader
-        eyebrow="App Catalog"
-        headline="Every app in one place."
-        copy="Filter by stage of life or development status to see what is active today and what is coming next."
-        align="left"
+        eyebrow="Directory"
+        headline="All apps, from idea to Play Store."
+        copy="Published apps are pictured up top. Everything in progress or planned lives in the quiet index below."
         as="h1"
       />
 
@@ -46,44 +46,33 @@ const categoryOptions = categories.map((c) => ({
     </div>
   </section>
 
-  <!-- Collections (Single source from bundles content collection — fixed slugs!) -->
-  <section id="collections" class="border-t border-yorik-border/60 py-16 sm:py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
+  <!-- Collections Index on Linen Band -->
+  <section id="collections" class="bg-linen py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8 space-y-12">
       <SectionHeader
         eyebrow="Collections"
-        headline="Planned bundles for specific workflows."
-        copy="Related apps grouped together around a shared goal — such as studying, career transitions, or family life."
-        align="left"
+        headline="Suites grouped around a shared moment."
+        copy="As individual utilities mature, related apps can sit comfortably together as optional collections."
       />
 
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="divide-y divide-rule-strong/50 border-t border-b border-rule-strong/50">
         {bundles.map((bundle) => (
-          <a
-            href={`/collections/${bundle.slug}`}
-            class="surface-card surface-card-interactive flex flex-col justify-between rounded-2xl p-6 group"
-          >
-            <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-yorik-accent">
-                  {bundle.data.category}
-                </span>
-                <span class="font-mono text-[11px] text-yorik-subtle">
-                  {bundle.data.appsIncluded.length} tools
-                </span>
-              </div>
-              <h3 class="font-display text-lg font-bold text-white group-hover:text-yorik-accent transition-colors">
+          <li>
+            <a
+              href={`/collections/${bundle.slug}`}
+              class="group flex flex-col gap-2 py-6 px-3 -mx-3 rounded-xl transition-colors hover:bg-paper/70 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+            >
+              <h3 class="font-serif text-2xl font-normal text-ink group-hover:text-cobalt transition-colors sm:w-64 shrink-0">
                 {bundle.data.name}
               </h3>
-              <p class="text-sm leading-relaxed text-yorik-muted line-clamp-2">
-                {bundle.data.description}
-              </p>
-            </div>
-            <p class="mt-5 border-t border-yorik-border/60 pt-3.5 text-xs font-medium text-yorik-accent">
-              View bundle →
-            </p>
-          </a>
+              <p class="flex-1 text-sm text-slate">{bundle.data.description}</p>
+              <span class="shrink-0 text-xs text-stone tabular-nums">
+                {bundle.data.appsIncluded.length} tools →
+              </span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 </Layout>

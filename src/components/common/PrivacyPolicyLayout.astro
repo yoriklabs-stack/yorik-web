@@ -36,19 +36,18 @@ const contactEmail = 'yorik.labs@gmail.com';
 ---
 
 <Layout title={title} description={description} canonicalURL={canonicalURL}>
-  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 space-y-10">
-    <div class="space-y-4">
+  <div class="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-20 space-y-12">
+    <div class="space-y-5">
       <SectionHeader
-        eyebrow="Privacy & Legal"
+        eyebrow="Privacy Policy"
         headline={headline}
         copy={copy}
-        align="left"
         as="h1"
       />
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-yorik-subtle">
-        <span>Effective date: <strong class="font-medium text-white">{effectiveDate}</strong></span>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-stone">
+        <span>Effective {effectiveDate}</span>
         {appPageHref && (
-          <a href={appPageHref} class="text-yorik-accent hover:text-yorik-accent-hover transition-colors">
+          <a href={appPageHref} class="text-cobalt hover:underline underline-offset-4">
             View app details →
           </a>
         )}
@@ -57,34 +56,27 @@ const contactEmail = 'yorik.labs@gmail.com';
 
     <PrivacyAppSelector activeApp={activeApp} />
 
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 pt-2">
-      <!-- Sticky Table of Contents -->
-      <aside class="hidden lg:block lg:col-span-4">
-        <div class="sticky top-24 surface-card rounded-2xl p-6 space-y-5">
-          <h2 class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-yorik-subtle">
-            Contents
-          </h2>
-          <nav aria-label="Policy sections" class="space-y-1.5">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 pt-2">
+      <aside class="hidden lg:block lg:col-span-3">
+        <div class="sticky top-24 space-y-4">
+          <h2 class="kicker">Contents</h2>
+          <nav aria-label="Policy sections" class="space-y-2">
             {sections.map((sec) => (
               <a
                 href={`#${sec.id}`}
-                class="block border-l border-transparent py-1 pl-3 text-xs text-yorik-muted transition-colors hover:border-yorik-accent hover:text-white"
+                class="block text-xs leading-relaxed text-stone hover:text-ink transition-colors"
               >
                 {sec.title}
               </a>
             ))}
           </nav>
-          <div class="border-t border-yorik-border/60 pt-4 text-xs text-yorik-subtle leading-relaxed">
-            Questions? Email{' '}
-            <a href={`mailto:${contactEmail}`} class="font-mono text-yorik-accent hover:text-yorik-accent-hover">
-              {contactEmail}
-            </a>
-          </div>
+          <p class="border-t border-rule pt-4 text-xs text-stone leading-relaxed">
+            Questions? <a href={`mailto:${contactEmail}`} class="text-cobalt hover:underline">{contactEmail}</a>
+          </p>
         </div>
       </aside>
 
-      <!-- Document Body (uses div, NOT nested main!) -->
-      <div class="lg:col-span-8 space-y-5">
+      <div class="lg:col-span-9 space-y-10 max-w-[66ch] [&_article]:border-t [&_article]:border-rule [&_article]:pt-8 [&_article:first-child]:border-t-0 [&_article:first-child]:pt-0 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-normal [&_h2]:text-ink [&_p]:text-slate [&_ul]:text-slate [&_strong]:text-ink [&_a]:text-cobalt">
         <slot />
       </div>
     </div>

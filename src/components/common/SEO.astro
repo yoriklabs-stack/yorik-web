@@ -7,13 +7,13 @@ export interface Props {
 }
 
 const {
-  title = "Yorik Labs — Focused Apps for Real Life",
-  description = "Yorik Labs builds a growing ecosystem of private, offline-first utility apps designed around specific everyday needs.",
-  image = "/full_logo.png",
+  title = 'Yorik Labs — Quiet Software for Everyday Life',
+  description = 'An independent software studio crafting calm, private, offline-first Android apps for everyday needs.',
+  image = '/images/hero-studio.jpg',
   canonicalURL = Astro.url.href,
 } = Astro.props;
 
-const siteName = "Yorik Labs";
+const siteName = 'Yorik Labs';
 const resolvedImage = new URL(image, Astro.site ?? Astro.url);
 ---
 
@@ -22,7 +22,7 @@ const resolvedImage = new URL(image, Astro.site ?? Astro.url);
 <link rel="icon" type="image/png" href="/favicon.png" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="generator" content={Astro.generator} />
-<meta name="theme-color" content="#07080B" />
+<meta name="theme-color" content="#FBFBF9" />
 
 <link rel="canonical" href={canonicalURL} />
 
@@ -46,6 +46,6 @@ const resolvedImage = new URL(image, Astro.site ?? Astro.url);
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
   rel="stylesheet"
 />

@@ -1,59 +1,48 @@
 ---
-import { getCollection } from 'astro:content';
-import OrbitalEcosystem from './OrbitalEcosystem';
-
-const apps = await getCollection('apps');
-const categoryCounts = apps.reduce<Record<string, number>>((acc, app) => {
-  acc[app.data.category] = (acc[app.data.category] ?? 0) + 1;
-  return acc;
-}, {});
 ---
 
-<section class="relative overflow-hidden border-b border-yorik-border/60 py-16 sm:py-24">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-      <!-- Copy -->
-      <div class="lg:col-span-6 space-y-6">
-        <p class="eyebrow-label">Yorik Labs</p>
+<section class="py-12 sm:py-20 lg:py-24">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <!-- Editorial Copy -->
+      <div class="lg:col-span-6 space-y-7">
+        <p class="kicker">Independent Software Studio</p>
 
-        <h1 class="text-4xl font-extrabold tracking-tight text-white leading-[1.08] sm:text-5xl lg:text-[3.5rem]">
-          Focused apps, built for real life.
+        <h1 class="display-title text-ink">
+          Quiet software for <em class="italic font-normal text-cobalt">everyday</em> life.
         </h1>
 
-        <p class="max-w-lg text-base leading-relaxed text-yorik-muted sm:text-lg">
-          A growing collection of small, single-purpose Android utilities designed around privacy, offline speed, and everyday clarity — without bloated suites or ad tracking.
+        <p class="max-w-[46ch] text-base sm:text-lg leading-relaxed text-slate">
+          Yorik Labs makes small, focused Android apps — built to work offline, respect your privacy, and stay out of your way.
         </p>
 
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="/products" class="btn-primary">
-            Explore Apps
-            <span aria-hidden="true">→</span>
+        <div class="flex flex-wrap items-center gap-5 pt-2">
+          <a href="/products" class="btn-ink">
+            Explore the apps
           </a>
-          <a href="/labs" class="btn-secondary">
-            How We Build
+          <a href="/about" class="editorial-link">
+            Read the story <span aria-hidden="true">→</span>
           </a>
         </div>
-
-        <dl class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs font-mono text-yorik-subtle">
-          <div class="whitespace-nowrap">
-            <dt class="sr-only">Total apps</dt>
-            <dd><strong class="text-yorik-text font-medium">{apps.length}</strong> apps in catalog</dd>
-          </div>
-          <div class="whitespace-nowrap">
-            <dt class="sr-only">Privacy approach</dt>
-            <dd>Offline-first &amp; zero ads</dd>
-          </div>
-          <div class="whitespace-nowrap">
-            <dt class="sr-only">Platform</dt>
-            <dd>Android-first</dd>
-          </div>
-        </dl>
       </div>
 
-      <!-- Interactive Category Matrix -->
-      <div class="lg:col-span-6">
-        <OrbitalEcosystem categoryCounts={categoryCounts} client:load />
-      </div>
+      <!-- Bespoke Sunlit Studio Photograph -->
+      <figure class="lg:col-span-6 space-y-3">
+        <div class="overflow-hidden rounded-3xl bg-linen aspect-[4/3]">
+          <img
+            src="/images/hero-studio.jpg"
+            alt="Matte dark smartphone resting beside a cream linen notebook and river pebble in soft morning sunlight"
+            width="1152"
+            height="864"
+            fetchpriority="high"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <figcaption class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-stone px-1">
+          <span>Thoughtful tools, starting on Android</span>
+          <span>Zero ads · Local-first</span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>

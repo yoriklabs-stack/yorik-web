@@ -1,6 +1,6 @@
 ---
 interface Props {
-  activeApp: 'heymom' | 'docuzen' | 'words-finder';
+  activeApp: 'heymom' | 'docuzen' | 'words-finder' | 'vedic-horoscope';
 }
 
 const { activeApp } = Astro.props;
@@ -9,6 +9,7 @@ const policies = [
   { id: 'heymom' as const, name: 'HeyMom', date: 'Aug 08, 2026', href: '/privacy/heymom' },
   { id: 'docuzen' as const, name: 'DocuZen', date: 'Aug 30, 2026', href: '/privacy/docuzen' },
   { id: 'words-finder' as const, name: 'Words Finder', date: 'Dec 03, 2026', href: '/privacy/words-finder' },
+  { id: 'vedic-horoscope' as const, name: 'Vedic Horoscope', date: 'January 2027', href: '/privacy/vedic-horoscope' },
 ];
 ---
 

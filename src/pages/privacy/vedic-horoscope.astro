@@ -1,0 +1,132 @@
+---
+import PrivacyPolicyLayout from '../../components/common/PrivacyPolicyLayout.astro';
+
+const effectiveDate = 'January 2027';
+const contactEmail = 'yorik.labs@gmail.com';
+const websiteUrl = 'https://yoriklabs.netlify.app';
+
+const sections = [
+  { id: 'overview', title: 'Overview' },
+  { id: 'information-processed', title: '1. Information Processed on Your Device' },
+  { id: 'permissions', title: '2. Permissions Declared' },
+  { id: 'data-collection', title: '3. Data Collection, Sharing & Third-Party SDKs' },
+  { id: 'auto-backup', title: '4. Android Auto Backup' },
+  { id: 'data-control', title: '5. Data Control & Deletion' },
+  { id: 'childrens-privacy', title: "6. Children's Privacy" },
+  { id: 'disclaimer', title: '7. Disclaimer' },
+  { id: 'contact', title: '8. Contact' },
+];
+---
+
+<PrivacyPolicyLayout
+  activeApp="vedic-horoscope"
+  title="Privacy Policy — Vedic Horoscope | Yorik Labs"
+  description="Privacy Policy for Vedic Horoscope (com.yoriklabs.vedichoroscope) by Yorik Labs. Privacy-first, offline-first Vedic and Tamil astrology calculations stored strictly on your device."
+  headline="Privacy Policy — Vedic Horoscope"
+  copy="Vedic Horoscope is a privacy-first, offline-first Android application. All birth profiles, preferences, and generated reports stay strictly on your device."
+  effectiveDate={effectiveDate}
+  sections={sections}
+  canonicalURL="https://yoriklabs.netlify.app/privacy/vedic-horoscope"
+>
+  <article id="overview" class="space-y-3">
+    <p class="text-sm sm:text-base leading-relaxed text-slate">
+      <strong class="text-ink">Vedic Horoscope</strong> (<code class="font-mono text-xs text-cobalt">com.yoriklabs.vedichoroscope</code>) is a <strong class="text-ink">privacy-first, offline-first</strong> Android application providing traditional Vedic and Tamil astrology calculations, Panchangam, Gowri Panchangam, Graha Hora, calendars, birth charts, compatibility matching, baby names, knowledge articles, and offline utility calculators.
+    </p>
+  </article>
+
+  <article id="information-processed" class="space-y-4">
+    <h2 class="font-serif text-2xl font-normal text-ink">1. Information Processed on Your Device</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-slate">
+      All information you enter or generate is stored <strong class="text-ink">locally on your device only</strong>:
+    </p>
+    <ul class="space-y-4 text-sm leading-relaxed text-slate">
+      <li class="border-l-2 border-rule pl-4">
+        <strong class="block text-ink">Birth Profiles (User-Provided)</strong>
+        Name, avatar emoji, relationship label, date of birth, time of birth (or &ldquo;unknown birth time&rdquo;), and birthplace (country, state/province, city/village, latitude, longitude, and timezone). Stored locally in SQLite (Room).
+      </li>
+      <li class="border-l-2 border-rule pl-4">
+        <strong class="block text-ink">Selected Location (Optional)</strong>
+        Manual country/state/city selection or custom coordinates. Birthplace and current location are kept strictly separate.
+      </li>
+      <li class="border-l-2 border-rule pl-4">
+        <strong class="block text-ink">Device Location (Optional Permission)</strong>
+        If you explicitly grant <code class="font-mono text-xs text-cobalt">ACCESS_COARSE_LOCATION</code> / <code class="font-mono text-xs text-cobalt">ACCESS_FINE_LOCATION</code>, coordinates are used solely on-device for local solar, Panchangam, Gowri, and Hora timings.
+      </li>
+      <li class="border-l-2 border-rule pl-4">
+        <strong class="block text-ink">App Preferences &amp; Saved Items</strong>
+        Language (English/Tamil), theme (System/Light/Dark), Ayanamsa (Lahiri, B.V. Raman, KP), chart style (South/North Indian), onboarding state, selected location, and favorite baby name IDs. Stored locally via Jetpack DataStore.
+      </li>
+      <li class="border-l-2 border-rule pl-4">
+        <strong class="block text-ink">Generated Content</strong>
+        PDF birth charts, compatibility PDFs, and formatted Panchangam/baby name text are created locally only when you explicitly export or share them.
+      </li>
+    </ul>
+  </article>
+
+  <article id="permissions" class="space-y-3">
+    <h2 class="font-serif text-2xl font-normal text-ink">2. Permissions Declared</h2>
+    <ul class="list-disc list-inside space-y-2 text-sm leading-relaxed text-slate pl-1">
+      <li><code class="font-mono text-xs text-cobalt">ACCESS_COARSE_LOCATION</code> / <code class="font-mono text-xs text-cobalt">ACCESS_FINE_LOCATION</code> (optional, for local solar/Panchangam timings).</li>
+      <li>Does <strong class="text-ink">not</strong> declare <code class="font-mono text-xs text-cobalt">INTERNET</code>, <code class="font-mono text-xs text-cobalt">CAMERA</code>, <code class="font-mono text-xs text-cobalt">MICROPHONE</code>, <code class="font-mono text-xs text-cobalt">CONTACTS</code>, <code class="font-mono text-xs text-cobalt">READ_EXTERNAL_STORAGE</code>, or <code class="font-mono text-xs text-cobalt">AD_ID</code>.</li>
+    </ul>
+  </article>
+
+  <article id="data-collection" class="space-y-3">
+    <h2 class="font-serif text-2xl font-normal text-ink">3. Data Collection, Sharing &amp; Third-Party SDKs</h2>
+    <ul class="list-disc list-inside space-y-2 text-sm leading-relaxed text-slate pl-1">
+      <li><strong class="text-ink">No Remote Data Collection:</strong> No account creation or sign-in. Birth details, profiles, and location are never transmitted to developer or third-party servers.</li>
+      <li><strong class="text-ink">No Ads, Trackers, or AI:</strong> Zero advertising SDKs, analytics trackers, social login SDKs, or AI/LLM services.</li>
+      <li><strong class="text-ink">User-Initiated Sharing:</strong> When you tap Share, Android's standard share sheet (<code class="font-mono text-xs text-cobalt">Intent.ACTION_SEND</code>) and a private <code class="font-mono text-xs text-cobalt">FileProvider</code> (<code class="font-mono text-xs text-cobalt">exported="false"</code>, <code class="font-mono text-xs text-cobalt">grantUriPermissions="true"</code>) send the selected item only to the app you choose.</li>
+    </ul>
+  </article>
+
+  <article id="auto-backup" class="space-y-3">
+    <h2 class="font-serif text-2xl font-normal text-ink">4. Android Auto Backup</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-slate">
+      The app enables standard Android system backup (<code class="font-mono text-xs text-cobalt">android:allowBackup="true"</code>). If Google Drive / Android device backup is enabled in your OS settings, local app data may be included in your encrypted personal device backup governed by Google's Privacy Policy.
+    </p>
+  </article>
+
+  <article id="data-control" class="space-y-3">
+    <h2 class="font-serif text-2xl font-normal text-ink">5. Data Control &amp; Deletion</h2>
+    <ul class="list-disc list-inside space-y-2 text-sm leading-relaxed text-slate pl-1">
+      <li>Delete any individual profile anytime from <strong class="text-ink">Profile → Profiles</strong>.</li>
+      <li>Clear app storage or uninstall the app to permanently remove all local data.</li>
+    </ul>
+  </article>
+
+  <article id="childrens-privacy" class="space-y-3">
+    <h2 class="font-serif text-2xl font-normal text-ink">6. Children's Privacy</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-slate">
+      No personal data is transmitted to or stored by the developer. Any family or child birth profiles created by a parent or guardian stay solely on their own device.
+    </p>
+  </article>
+
+  <article id="disclaimer" class="space-y-3">
+    <h2 class="font-serif text-2xl font-normal text-ink">7. Disclaimer</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-slate">
+      All astrology calculations, compatibility scores, baby name meanings, traditional descriptions, and utility calculators (BMI, EMI, Interest, GST/Discount) are provided for cultural, educational, and informational purposes only — not as medical, legal, financial, or relationship advice or guarantees.
+    </p>
+  </article>
+
+  <article id="contact" class="space-y-4">
+    <h2 class="font-serif text-2xl font-normal text-ink">8. Contact</h2>
+    <p class="text-sm sm:text-base leading-relaxed text-slate">
+      For privacy inquiries, contact the publisher listed on the Google Play Store listing.
+    </p>
+    <dl class="flex flex-wrap gap-8 pt-1 text-sm">
+      <div>
+        <dt class="font-mono text-[11px] uppercase tracking-wider text-stone">Support Email</dt>
+        <dd class="mt-1">
+          <a href={`mailto:${contactEmail}`} class="font-mono text-cobalt hover:underline">{contactEmail}</a>
+        </dd>
+      </div>
+      <div>
+        <dt class="font-mono text-[11px] uppercase tracking-wider text-stone">Official Website</dt>
+        <dd class="mt-1">
+          <a href={websiteUrl} class="font-mono text-ink hover:text-cobalt transition-colors">yoriklabs.netlify.app</a>
+        </dd>
+      </div>
+    </dl>
+  </article>
+</PrivacyPolicyLayout>
